@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (PLM Phase 5): a change request. Installed from Admin → Modules →
+     Add from template, which asks for the name, entry name, abbreviation and number prefix. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Change request (ECR)</Title>
+    <Description>Says what's wrong and why, and proposes the items to change.</Description>
+    <Version>1.0</Version>
+    <Category>Change management</Category>
+    <SortOrder>1</SortOrder>
+  </Template>
+  <Module>
+    <Name>Engineering Change Request</Name>
+    <Description>Proposes a change: the problem, why it matters and the items it affects.</Description>
+    <Icon>message-square-warning</Icon>
+    <EntryName>Change Request</EntryName>
+    <NumberFieldLabel>Request Number</NumberFieldLabel>
+    <NumberPattern>ECR-{Sequence}</NumberPattern>
+    <SequenceFormat>0000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>ECR</Abbreviation>
+    <ChangeRole>Request</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+        <Field id="1">
+          <Label>Title</Label>
+          <FieldType>Text</FieldType>
+          <IsRequired>true</IsRequired>
+          <MaxLength>200</MaxLength>
+          <HelperText>A short summary of the problem or improvement.</HelperText>
+          <SortOrder>0</SortOrder>
+          <EveryoneCanView>true</EveryoneCanView>
+          <EveryoneCanCreate>true</EveryoneCanCreate>
+          <EveryoneCanEdit>true</EveryoneCanEdit>
+        </Field>
+        <Field id="2">
+          <Label>Problem Description</Label>
+          <FieldType>Paragraph</FieldType>
+          <IsRequired>true</IsRequired>
+          <HelperText>What's wrong, where it was found and how often it happens.</HelperText>
+          <SortOrder>1</SortOrder>
+          <EveryoneCanView>true</EveryoneCanView>
+          <EveryoneCanCreate>true</EveryoneCanCreate>
+          <EveryoneCanEdit>true</EveryoneCanEdit>
+        </Field>
+        <Field id="3">
+          <Label>Reason for Change</Label>
+          <FieldType>Paragraph</FieldType>
+          <IsRequired>true</IsRequired>
+          <HelperText>Why it should change: safety, quality, cost, customer request…</HelperText>
+          <SortOrder>2</SortOrder>
+          <EveryoneCanView>true</EveryoneCanView>
+          <EveryoneCanCreate>true</EveryoneCanCreate>
+          <EveryoneCanEdit>true</EveryoneCanEdit>
+        </Field>
+        <Field id="4">
+          <Label>Proposed Solution</Label>
+          <FieldType>Paragraph</FieldType>
+          <IsRequired>false</IsRequired>
+          <SortOrder>3</SortOrder>
+          <EveryoneCanView>true</EveryoneCanView>
+          <EveryoneCanCreate>true</EveryoneCanCreate>
+          <EveryoneCanEdit>true</EveryoneCanEdit>
+        </Field>
+        <Field id="5">
+          <Label>Needed By</Label>
+          <FieldType>Date</FieldType>
+          <IsRequired>false</IsRequired>
+          <SortOrder>4</SortOrder>
+          <EveryoneCanView>true</EveryoneCanView>
+          <EveryoneCanCreate>true</EveryoneCanCreate>
+          <EveryoneCanEdit>true</EveryoneCanEdit>
+        </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Affected Items</Name>
+      <UrlName>affected-items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>AffectedItems</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <AffectedItems EditableSteps="1">
+        <Disposition>Use as is</Disposition>
+        <Disposition>Rework</Disposition>
+        <Disposition>Scrap</Disposition>
+        <Disposition>Return to supplier</Disposition>
+        <Disposition>Not applicable</Disposition>
+      </AffectedItems>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Review</Name><X>140</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Approved</Name><X>380</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Rejected</Name><X>380</X><Y>280</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Closed</Name><X>620</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>4</ToStepId><Name>Reject</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>left</ToAnchorId><WaypointsJson>[{"X":220,"Y":320}]</WaypointsJson><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>5</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+    </Transitions>
+    <Actions />
+  </Workflow>
+</FreePLMModule>

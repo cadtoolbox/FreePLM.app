@@ -1,0 +1,22 @@
+{
+  "templates": [
+    {
+      "id": "change-request",
+      "title": "Change request (ECR)",
+      "description": "Says what's wrong and why, and proposes the items to change.",
+      "category": "Change management",
+      "icon": "message-square-warning",
+      "version": "1.0",
+      "sortOrder": 1
+    },
+    {
+      "id": "change-order",
+      "title": "Change order (ECO)",
+      "description": "Lists the affected items, gets approved, revises them and releases them together.",
+      "category": "Change management",
+      "icon": "git-pull-request-arrow",
+      "version": "1.0",
+      "sortOrder": 2
+    }
+  ]
+}
