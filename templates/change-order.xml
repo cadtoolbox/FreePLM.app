@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<!-- FreePLM module template (PLM Phase 5): a change order. Installed from Admin → Modules →
-     Add from template, which asks for the name, entry name, abbreviation and number prefix. -->
+<!-- FreePLM module template (PLM Phase 5.4): a change order with the fields from issue #8. Installed from Admin → Modules → Templates, alone or in the Change management pack. -->
 <FreePLMModule version="2">
   <Template>
     <Title>Change order (ECO)</Title>
-    <Description>Lists the affected items, gets approved, revises them and releases them together.</Description>
-    <Version>1.0</Version>
+    <Description>Lists the affected items, gets approved, revises and releases them together, with effectivity and disposition.</Description>
+    <Version>2.0</Version>
     <Category>Change management</Category>
     <SortOrder>2</SortOrder>
   </Template>
   <Module>
     <Name>Engineering Change Order</Name>
-    <Description>Revises and releases a set of items together: what changes, why, and what happens to each item.</Description>
+    <Description>Revises and releases a set of items together: what changes, why, its impact, and what happens to each item and to existing stock.</Description>
     <Icon>git-pull-request-arrow</Icon>
     <EntryName>Change Order</EntryName>
     <NumberFieldLabel>Change Number</NumberFieldLabel>
@@ -25,6 +24,7 @@
     <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
     <Abbreviation>ECO</Abbreviation>
     <ChangeRole>Order</ChangeRole>
+    <ShowImplementationTasks>true</ShowImplementationTasks>
   </Module>
   <Tabs>
     <Tab>
@@ -39,57 +39,29 @@
       <EveryoneCanManage>true</EveryoneCanManage>
       <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
       <Fields>
-        <Field id="1">
-          <Label>Title</Label>
-          <FieldType>Text</FieldType>
-          <IsRequired>true</IsRequired>
-          <MaxLength>200</MaxLength>
-          <HelperText>A short summary of the change.</HelperText>
-          <SortOrder>0</SortOrder>
-          <EveryoneCanView>true</EveryoneCanView>
-          <EveryoneCanCreate>true</EveryoneCanCreate>
-          <EveryoneCanEdit>true</EveryoneCanEdit>
-        </Field>
-        <Field id="2">
-          <Label>Description of Change</Label>
-          <FieldType>Paragraph</FieldType>
-          <IsRequired>true</IsRequired>
-          <HelperText>What changes on the affected items.</HelperText>
-          <SortOrder>1</SortOrder>
-          <EveryoneCanView>true</EveryoneCanView>
-          <EveryoneCanCreate>true</EveryoneCanCreate>
-          <EveryoneCanEdit>true</EveryoneCanEdit>
-        </Field>
-        <Field id="3">
-          <Label>Reason for Change</Label>
-          <FieldType>Paragraph</FieldType>
-          <IsRequired>true</IsRequired>
-          <HelperText>Why the change is needed, for example the problem it fixes or the change request it implements.</HelperText>
-          <SortOrder>2</SortOrder>
-          <EveryoneCanView>true</EveryoneCanView>
-          <EveryoneCanCreate>true</EveryoneCanCreate>
-          <EveryoneCanEdit>true</EveryoneCanEdit>
-        </Field>
-        <Field id="4">
-          <Label>Effective Date</Label>
-          <FieldType>Date</FieldType>
-          <IsRequired>false</IsRequired>
-          <HelperText>When the change takes effect (for information only).</HelperText>
-          <SortOrder>3</SortOrder>
-          <EveryoneCanView>true</EveryoneCanView>
-          <EveryoneCanCreate>true</EveryoneCanCreate>
-          <EveryoneCanEdit>true</EveryoneCanEdit>
-        </Field>
-        <Field id="5">
-          <Label>Implementation Notes</Label>
-          <FieldType>Paragraph</FieldType>
-          <IsRequired>false</IsRequired>
-          <HelperText>Instructions for production, purchasing or service.</HelperText>
-          <SortOrder>4</SortOrder>
-          <EveryoneCanView>true</EveryoneCanView>
-          <EveryoneCanCreate>true</EveryoneCanCreate>
-          <EveryoneCanEdit>true</EveryoneCanEdit>
-        </Field>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>A short description of the change.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Priority</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Change Priority</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Change Type</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Change Type</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Reason</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Change Reason</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Product or Project</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Change Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>Who drives the change to completion.</HelperText><PicklistName>Users</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Change Description</Name>
+      <UrlName>change-description</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="7"><Label>Description of Change</Label><FieldType>Paragraph</FieldType><IsRequired>true</IsRequired><HelperText>A clear before-and-after explanation.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Before</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>After</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
       </Fields>
     </Tab>
     <Tab>
@@ -97,7 +69,7 @@
       <UrlName>affected-items</UrlName>
       <IsDefault>false</IsDefault>
       <TabType>AffectedItems</TabType>
-      <SortOrder>1</SortOrder>
+      <SortOrder>2</SortOrder>
       <EveryoneCanView>true</EveryoneCanView>
       <EveryoneCanCreate>true</EveryoneCanCreate>
       <EveryoneCanEdit>true</EveryoneCanEdit>
@@ -111,6 +83,62 @@
         <Disposition>Return to supplier</Disposition>
         <Disposition>Not applicable</Disposition>
       </AffectedItems>
+    </Tab>
+    <Tab>
+      <Name>Impact</Name>
+      <UrlName>impact</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="10"><Label>Cost Impact</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><HelperText>Tooling, scrap, rework, material difference, testing.</HelperText><DecimalPlaces>2</DecimalPlaces><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Schedule Impact</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="12"><Label>Customer Notification Required</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="13"><Label>Regulatory or Compliance Impact</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Interchangeability</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Interchangeability</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Implementation</Name>
+      <UrlName>implementation</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="15"><Label>Implementation Instructions</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What Engineering, Manufacturing, Purchasing and others must do.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="16"><Label>Effectivity Type</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Effectivity Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="17"><Label>Effective Date</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="18"><Label>Effectivity Details</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>Serial number, lot or work order, when the effectivity needs one.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="19"><Label>Implementation Due Date</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Disposition</Name>
+      <UrlName>disposition</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>5</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="20"><Label>Stock Disposition</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Stock Disposition</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="21"><Label>Quantity and Location</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>Stock, work in progress, finished goods and units in the field.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="22"><Label>Disposition Instructions</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="23"><Label>Disposition Cost</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><DecimalPlaces>2</DecimalPlaces><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
     </Tab>
   </Tabs>
   <Workflow>
@@ -153,4 +181,13 @@
       </Action>
     </Actions>
   </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Change Priority</Name><Description /><Item>Low</Item><Item>Medium</Item><Item>High</Item><Item>Urgent</Item></Picklist>
+    <Picklist Source="Manual"><Name>Change Type</Name><Description /><Item>Design</Item><Item>Process</Item><Item>Document</Item><Item>Cost reduction</Item><Item>Quality</Item><Item>Safety</Item><Item>Customer request</Item><Item>Regulatory</Item></Picklist>
+    <Picklist Source="Manual"><Name>Change Reason</Name><Description /><Item>Safety</Item><Item>Cost</Item><Item>Quality</Item><Item>Compliance</Item><Item>Supplier</Item><Item>Customer</Item><Item>Improvement</Item><Item>Error correction</Item></Picklist>
+    <Picklist Source="Manual"><Name>Interchangeability</Name><Description /><Item>Class I (form, fit or function changes)</Item><Item>Class II (minor)</Item></Picklist>
+    <Picklist Source="Manual"><Name>Effectivity Type</Name><Description /><Item>Immediate</Item><Item>Next revision</Item><Item>Use up stock</Item><Item>Specific date</Item><Item>Serial number</Item><Item>Lot or work order</Item></Picklist>
+    <Picklist Source="Manual"><Name>Stock Disposition</Name><Description /><Item>Use as is</Item><Item>Rework</Item><Item>Scrap</Item><Item>Return to supplier</Item><Item>Not applicable</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
 </FreePLMModule>

@@ -1,21 +1,33 @@
 {
   "templates": [
     {
+      "id": "item-master",
+      "title": "Item Master",
+      "description": "Parts, assemblies, documents and software with revisions (A, B, C…), a BOM, files and their changes.",
+      "category": "Change management",
+      "icon": "box",
+      "version": "1.1",
+      "minAppVersion": "00.000.062",
+      "sortOrder": 0
+    },
+    {
       "id": "change-request",
       "title": "Change request (ECR)",
-      "description": "Says what's wrong and why, and proposes the items to change.",
+      "description": "Says what's wrong and why, its impact, and proposes the items to change.",
       "category": "Change management",
       "icon": "message-square-warning",
-      "version": "1.0",
+      "version": "2.0",
+      "minAppVersion": "00.000.062",
       "sortOrder": 1
     },
     {
       "id": "change-order",
       "title": "Change order (ECO)",
-      "description": "Lists the affected items, gets approved, revises them and releases them together.",
+      "description": "Lists the affected items, gets approved, revises and releases them together, with effectivity and disposition.",
       "category": "Change management",
       "icon": "git-pull-request-arrow",
-      "version": "1.0",
+      "version": "2.0",
+      "minAppVersion": "00.000.062",
       "sortOrder": 2
     }
   ]
