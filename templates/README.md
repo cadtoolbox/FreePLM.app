@@ -19,7 +19,7 @@ Each entry in `index.json`:
 | `minAppVersion` | The oldest FreePLM that can add it, for example `00.000.061`. Older versions show **Needs FreePLM …**. |
 | `sortOrder` | The order within a category. |
 
-**Current templates:** `item-master` (Item Master 1.1), `change-request` (2.0) and `change-order` (2.0). They need FreePLM 00.000.062 or later (`minAppVersion`), which brings the features they use: Changes tabs, the Replace line type, template updates and per-step access.
+**Current templates:** `item-master` (Item Master 1.2), `change-request` (2.0) and `change-order` (2.0). They need FreePLM 00.000.062 or later (`minAppVersion`), which brings the features they use: Changes tabs, the Replace line type, template updates and per-step access.
 
 **Packs:** several templates installed together, already connected (for example the **Change management pack**: Item Master, change request and change order). Packs ship with FreePLM only; this catalog doesn't list them yet. A pack uses the copies from this folder when they're at least as new as the ones FreePLM ships with, so keep the ids above when you change them.
 
