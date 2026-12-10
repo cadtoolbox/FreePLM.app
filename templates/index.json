@@ -6,8 +6,8 @@
       "description": "Parts, assemblies, documents and software with revisions (A, B, C…), a BOM, files and their changes.",
       "category": "Change management",
       "icon": "box",
-      "version": "1.2",
-      "minAppVersion": "00.000.062",
+      "version": "1.3",
+      "minAppVersion": "00.000.090",
       "sortOrder": 0
     },
     {
@@ -16,18 +16,18 @@
       "description": "Says what's wrong and why, its impact, and proposes the items to change.",
       "category": "Change management",
       "icon": "message-square-warning",
-      "version": "2.0",
-      "minAppVersion": "00.000.062",
+      "version": "2.3",
+      "minAppVersion": "00.000.090",
       "sortOrder": 1
     },
     {
       "id": "change-order",
       "title": "Change order (ECO)",
-      "description": "Lists the affected items, gets approved, revises and releases them together, with effectivity and disposition.",
+      "description": "Lists the affected items, gets approved, revises them, has the change owner review the finished work, and releases them together, with effectivity and disposition.",
       "category": "Change management",
       "icon": "git-pull-request-arrow",
-      "version": "2.0",
-      "minAppVersion": "00.000.062",
+      "version": "2.5",
+      "minAppVersion": "00.000.090",
       "sortOrder": 2
     }
   ]

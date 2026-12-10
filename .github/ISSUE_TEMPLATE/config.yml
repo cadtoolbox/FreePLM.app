@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contact FreePLM
+    url: https://freeplm.app
+    about: For anything that isn't a bug, a feature request or a template, use the contact form on freeplm.app.
+  - name: Try the preview
+    url: https://freeplm.app/demo
+    about: Try the newest development build of FreePLM in your browser, with sample content.

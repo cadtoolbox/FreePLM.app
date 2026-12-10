@@ -3,8 +3,8 @@
 <FreePLMModule version="2">
   <Template>
     <Title>Change order (ECO)</Title>
-    <Description>Lists the affected items, gets approved, revises and releases them together, with effectivity and disposition.</Description>
-    <Version>2.0</Version>
+    <Description>Lists the affected items, gets approved, revises them, has the change owner review the finished work, and releases them together, with effectivity and disposition.</Description>
+    <Version>2.5</Version>
     <Category>Change management</Category>
     <SortOrder>2</SortOrder>
   </Template>
@@ -15,7 +15,7 @@
     <EntryName>Change Order</EntryName>
     <NumberFieldLabel>Change Number</NumberFieldLabel>
     <NumberPattern>ECO-{Sequence}</NumberPattern>
-    <SequenceFormat>0000</SequenceFormat>
+    <SequenceFormat>000000</SequenceFormat>
     <StartSequence>1</StartSequence>
     <ResetSequenceOnYear>false</ResetSequenceOnYear>
     <WorkflowType>Workflow</WorkflowType>
@@ -44,7 +44,7 @@
           <Field id="3"><Label>Change Type</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Change Type</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="4"><Label>Reason</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Change Reason</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="5"><Label>Product or Project</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
-          <Field id="6"><Label>Change Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>Who drives the change to completion.</HelperText><PicklistName>Users</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Change Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>Drives the change to completion and reviews the finished work before it's implemented. Copied from the change request; when it's empty, whoever created the change order reviews.</HelperText><PicklistName>Users</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
       </Fields>
     </Tab>
     <Tab>
@@ -144,12 +144,13 @@
   <Workflow>
     <Steps>
       <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="2"><Name>Review</Name><X>140</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="3"><Name>Approved</Name><X>380</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="4"><Name>In Work</Name><X>620</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="5"><Name>Implemented</Name><X>860</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="6"><Name>Closed</Name><X>1100</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="7"><Name>Cancelled</Name><X>140</X><Y>280</Y><Width>160</Width><Height>80</Height><SortOrder>6</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Approved</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>In Work</Name><X>740</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="8"><Name>Implementation Review</Name><X>740</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Implemented</Name><X>1020</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="6"><Name>Closed</Name><X>1020</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>6</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="7"><Name>Cancelled</Name><X>180</X><Y>280</Y><Width>160</Width><Height>80</Height><SortOrder>7</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
     </Steps>
     <Transitions>
       <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
@@ -157,8 +158,10 @@
       <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>7</ToStepId><Name>Cancel</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Start Work</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>0</CommentMode></Transition>
-      <Transition><FromStepId>4</FromStepId><ToStepId>5</ToStepId><Name>Implement</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
-      <Transition><FromStepId>5</FromStepId><ToStepId>6</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>8</ToStepId><Name>Finish Work</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>8</FromStepId><ToStepId>4</ToStepId><Name>Return to Work</Name><FromAnchorId>top</FromAnchorId><ToAnchorId>bottom</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>8</FromStepId><ToStepId>5</ToStepId><Name>Implement</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>5</FromStepId><ToStepId>6</ToStepId><Name>Close</Name><FromAnchorId>top</FromAnchorId><ToAnchorId>bottom</ToAnchorId><CommentMode>1</CommentMode></Transition>
     </Transitions>
     <Actions>
       <Action>
@@ -171,16 +174,30 @@
         <ConfigJson>{}</ConfigJson>
       </Action>
       <Action>
-        <FromStepId>4</FromStepId>
+        <FromStepId>8</FromStepId>
+        <ToStepId>5</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>RequiresApprovals</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{"GroupId":0,"ApproverListId":1,"ApproverListName":"Change owner","Rule":1,"MinApprovals":1,"SendBackToStepId":4,"SendBackTransitionName":"Return to Work","SubmitterCannotApprove":false,"SendEmails":true,"AfterApprovals":0}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>8</FromStepId>
         <ToStepId>5</ToStepId>
         <TransitionName></TransitionName>
         <Type>ReleaseAffectedItems</Type>
-        <SortOrder>0</SortOrder>
+        <SortOrder>1</SortOrder>
         <IsEnabled>true</IsEnabled>
         <ConfigJson>{}</ConfigJson>
       </Action>
     </Actions>
   </Workflow>
+  <ApproverLists>
+    <List id="1" Name="Change owner">
+      <Rules>[{"label":"Change Owner","isDefault":false,"conditions":[{"fieldId":6,"operator":6,"value":null}],"groupIds":[],"groupNames":[],"fieldIds":[6],"roles":[],"rule":1,"minApprovals":1},{"label":"Change order creator","isDefault":true,"conditions":[],"groupIds":[],"groupNames":[],"fieldIds":[],"roles":[0],"rule":1,"minApprovals":1}]</Rules>
+    </List>
+  </ApproverLists>
   <Picklists>
     <Picklist Source="Manual"><Name>Change Priority</Name><Description /><Item>Low</Item><Item>Medium</Item><Item>High</Item><Item>Urgent</Item></Picklist>
     <Picklist Source="Manual"><Name>Change Type</Name><Description /><Item>Design</Item><Item>Process</Item><Item>Document</Item><Item>Cost reduction</Item><Item>Quality</Item><Item>Safety</Item><Item>Customer request</Item><Item>Regulatory</Item></Picklist>
