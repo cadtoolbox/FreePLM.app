@@ -1,0 +1,63 @@
+# =============================================================================
+#  FreePLM.app — Pull request for templates from FreePLM
+# =============================================================================
+#  FreePLM's "Merge: publish templates to FreePLM.app" workflow force-pushes
+#  the merged catalog (templates/index.json and the template and pack files)
+#  to the sync/templates branch after each merge to FreePLM's main. This
+#  workflow opens a pull request from that branch into main, or updates the
+#  open one, so a maintainer reviews the catalog before it goes live.
+#
+#  Uses this repository's GITHUB_TOKEN: no secrets. Needs Settings → Actions →
+#  General → Workflow permissions → "Allow GitHub Actions to create and
+#  approve pull requests".
+# =============================================================================
+
+name: 'Templates: pull request from FreePLM'
+
+on:
+  push:
+    branches: [sync/templates]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: template-sync-pr
+  cancel-in-progress: false
+
+jobs:
+  pull-request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out sync/templates
+        uses: actions/checkout@v4
+        with:
+          ref: sync/templates
+          fetch-depth: 0
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE=$(git log -1 --format=%s)
+          {
+            echo "Automatic: FreePLM's templates and packs, merged into the catalog by FreePLM's **Merge: publish templates to FreePLM.app** workflow."
+            echo
+            git log -1 --format=%b
+            echo
+            echo "Review the changes to \`templates/\`, then merge: FreePLM sites see them the next time an administrator opens **Settings → Modules → Templates**. A new run replaces this branch and updates this pull request."
+            echo
+            echo '```'
+            git diff --stat origin/main...HEAD -- templates
+            echo '```'
+          } > body.md
+          PR=$(gh pr list --head sync/templates --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "$TITLE" --body-file body.md
+            echo "::notice::Updated pull request #$PR."
+          else
+            gh pr create --head sync/templates --base main --title "$TITLE" --body-file body.md
+          fi
