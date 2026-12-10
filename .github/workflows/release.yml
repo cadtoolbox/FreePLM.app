@@ -1,0 +1,113 @@
+# =============================================================================
+#  FreePLM.app: GitHub Release for each published installer
+# =============================================================================
+#  Runs when FreePLM's "Release: publish to FreePLM.app and GHCR" workflow
+#  (publish.yml in cadtoolbox/FreePLM) pushes a new installation/VERSION:
+#    - main        → a full release, tag v<version>, marked Latest
+#    - development → a pre-release, tag v<version>-beta
+#  The release gets the installer attached and installation/CHANGELOG.md as
+#  its notes.
+#
+#  The installer, VERSION and CHANGELOG.md stay in git: FreePLM's update check
+#  and click-to-update read them from the branch (installation/...), and
+#  freeplm.app's Windows download links to installation/FreePLM-Setup.exe on
+#  main. The release is an extra place to download each version.
+#
+#  This file lives on main. publish.yml makes the development branch from main
+#  when it doesn't exist, so it has this file too.
+#
+#  No secrets needed: it uses the built-in GITHUB_TOKEN.
+# =============================================================================
+
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+      - development
+    paths:
+      - 'installation/VERSION'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # create releases and tags
+
+jobs:
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+
+    # One release run per branch at a time
+    concurrency:
+      group: release-${{ github.ref_name }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── 1. Check the published files ──────────────────────────────────────
+      - name: Check the published files
+        run: |
+          for f in installation/FreePLM-Setup.exe installation/VERSION; do
+            if [ ! -f "$f" ]; then
+              echo "::error::$f not found: nothing to release."
+              exit 1
+            fi
+          done
+          if [ ! -f installation/CHANGELOG.md ]; then
+            echo "::warning::installation/CHANGELOG.md not found: the release notes will be generated."
+          fi
+
+      # ── 2. Version, tag and channel ───────────────────────────────────────
+      - name: Read version
+        id: ver
+        run: |
+          VERSION=$(tr -d '[:space:]' < installation/VERSION)
+          if [ -z "$VERSION" ]; then
+            echo "::error::installation/VERSION is empty."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            echo "tag=v$VERSION"        >> "$GITHUB_OUTPUT"
+            echo "channel=Full"         >> "$GITHUB_OUTPUT"
+            echo "flag=--latest"        >> "$GITHUB_OUTPUT"
+          else
+            # A separate tag, so a pre-release never takes a full release's tag
+            echo "tag=v$VERSION-beta"   >> "$GITHUB_OUTPUT"
+            echo "channel=Pre-release"  >> "$GITHUB_OUTPUT"
+            echo "flag=--prerelease"    >> "$GITHUB_OUTPUT"
+          fi
+
+      # ── 3. Create the release ─────────────────────────────────────────────
+      # A release with the same tag is replaced (tag included), so re-running
+      # for the same version doesn't fail.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          CHANNEL: ${{ steps.ver.outputs.channel }}
+          FLAG: ${{ steps.ver.outputs.flag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists: replacing it."
+            gh release delete "$TAG" --yes --cleanup-tag
+          fi
+
+          if [ -f installation/CHANGELOG.md ]; then
+            NOTES=(--notes-file installation/CHANGELOG.md)
+          else
+            NOTES=(--generate-notes)
+          fi
+
+          gh release create "$TAG" \
+            installation/FreePLM-Setup.exe \
+            --title "FreePLM v$VERSION" \
+            --target "$GITHUB_SHA" \
+            "$FLAG" \
+            "${NOTES[@]}"
+
+          echo "::notice::$CHANNEL release $TAG created with the installer attached."
