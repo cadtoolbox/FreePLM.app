@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Material declarations: what suppliers declare about the substances in the parts you buy (RoHS, REACH). -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Material Declarations</Title>
+    <Description>Supplier material declarations for RoHS and REACH: the declaration type and dates, the compliance status, exemptions, and the declared substances.</Description>
+    <Version>1.0</Version>
+    <Category>Compliance</Category>
+    <SortOrder>1</SortOrder>
+  </Template>
+  <Module>
+    <Name>Material Declarations</Name>
+    <Description>What suppliers declare about the substances in their parts, and whether the parts comply.</Description>
+    <Icon>file-check</Icon>
+    <EntryName>Material Declaration</EntryName>
+    <NumberFieldLabel>Declaration Number</NumberFieldLabel>
+    <NumberPattern>MD-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>MD</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Part</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>The item or manufacturer part number declared.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Supplier</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Declaration Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Declaration Type</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Declared</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Expires</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><HelperText>When to ask for a new one, e.g. after the next REACH candidate list update.</HelperText><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>RoHS Status</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Unknown</DefaultValue><PicklistName>RoHS Status</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>RoHS Exemptions</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The exemptions the supplier claims, e.g. 7(c)-I.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>REACH Status</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Unknown</DefaultValue><PicklistName>REACH Status</PicklistName><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>SVHC List Version</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><HelperText>The candidate list the declaration was made against, e.g. June 2026.</HelperText><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Requested By</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Substances</Name>
+      <UrlName>substances</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="11"><Label>Declared Substances</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><HelperText>Substances declared above their threshold, or every substance for a full material declaration.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="12"><Label>Substance</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="13"><Label>CAS Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Homogeneous Material</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>Where it is, e.g. solder, plating, cable jacket.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>Mass</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><DecimalPlaces>3</DecimalPlaces><Unit>mg</Unit><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>Concentration</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><MaxValue>100</MaxValue><DecimalPlaces>4</DecimalPlaces><Unit>%</Unit><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="17"><Label>Exemption</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Declares" InverseName="Declared in" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Listed Substances</Name>
+      <UrlName>listed-substances</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>substances</RelationshipModuleTemplate>
+      <RelationshipType Name="Contains substance" InverseName="Substance in" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Declaration" AllowedFileTypes=".pdf,.xml,.xlsx,.xls" />
+        <Category Name="Test Report" AllowedFileTypes=".pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Requested</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Received</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Accepted</Name><X>480</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Expired</Name><X>780</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Rejected</Name><X>180</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Receive</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Accept</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Ask Again</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Expire</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>5</ToStepId><Name>Reject</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Declaration Type</Name><Description>Kinds of material declaration.</Description><Item>Full material declaration (IPC-1752A)</Item><Item>RoHS certificate of compliance</Item><Item>REACH SVHC declaration</Item><Item>Supplier letter</Item><Item>Test report</Item></Picklist>
+    <Picklist Source="Manual"><Name>RoHS Status</Name><Description>RoHS compliance of a part.</Description><Item>Compliant</Item><Item>Compliant with exemptions</Item><Item>Not compliant</Item><Item>Unknown</Item></Picklist>
+    <Picklist Source="Manual"><Name>REACH Status</Name><Description>REACH SVHC status of a part.</Description><Item>No SVHC above 0.1%</Item><Item>Contains SVHC above 0.1%</Item><Item>Unknown</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="connector" step="Accepted">
+      <Value field="Part">1-776087-1</Value>
+      <Value field="Supplier">Acme Fasteners Ltd</Value>
+      <Value field="Declaration Type">Full material declaration (IPC-1752A)</Value>
+      <Value field="Declared">{Today-60}</Value>
+      <Value field="Expires">{Today+120}</Value>
+      <Value field="RoHS Status">Compliant with exemptions</Value>
+      <Value field="RoHS Exemptions">6(c)</Value>
+      <Value field="REACH Status">Contains SVHC above 0.1%</Value>
+      <Value field="SVHC List Version">January 2026</Value>
+      <Value field="Requested By">{CurrentUser}</Value>
+      <Row region="Declared Substances"><Value field="Substance">Lead</Value><Value field="CAS Number">7439-92-1</Value><Value field="Homogeneous Material">Copper alloy contacts</Value><Value field="Mass">12.500</Value><Value field="Concentration">2.8000</Value><Value field="Exemption">6(c)</Value></Row>
+      <Link type="Contains substance" to="substances:lead" />
+    </Record>
+    <Record key="screw">
+      <Value field="Part">1-ISO4762-M5X12-A2</Value>
+      <Value field="Supplier">Acme Fasteners Ltd</Value>
+      <Value field="Declaration Type">RoHS certificate of compliance</Value>
+      <Value field="RoHS Status">Unknown</Value>
+      <Value field="REACH Status">Unknown</Value>
+      <Value field="Requested By">{CurrentUser}</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

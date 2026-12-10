@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Suppliers: who you buy from, whether they're approved, and how to reach them. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Suppliers</Title>
+    <Description>Approved suppliers and distributors: contacts, certifications, rating and the next audit, with the manufacturers they carry.</Description>
+    <Version>1.0</Version>
+    <Category>Sourcing</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Suppliers</Name>
+    <Description>The companies you buy from: contacts, certifications, approval status and rating.</Description>
+    <Icon>truck</Icon>
+    <EntryName>Supplier</EntryName>
+    <NumberFieldLabel>Supplier Number</NumberFieldLabel>
+    <NumberPattern>SUP-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>SUP</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Name</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>The company's legal or trading name.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Supplier Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Supplier Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Rating</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>A: preferred, B: approved, C: approved with conditions, D: don't use for new parts.</HelperText><PicklistName>Supplier Rating</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Website</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Phone</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Email</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Address</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Country</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Payment Terms</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><HelperText>For example "Net 30".</HelperText><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Certifications</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Quality Certifications</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Certifications Expire</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><HelperText>The earliest expiry date of the certificates on file.</HelperText><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="12"><Label>Next Audit</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>11</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="13"><Label>Buyer</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><HelperText>Looks after this supplier. Starts as whoever creates it.</HelperText><PicklistName>Users</PicklistName><SortOrder>12</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>13</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Contacts</Name>
+      <UrlName>contacts</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="15"><Label>Contacts</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="16"><Label>Name</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="17"><Label>Role</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="18"><Label>Email</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="19"><Label>Phone</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Manufacturers</Name>
+      <UrlName>manufacturers</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>manufacturers</RelationshipModuleTemplate>
+      <RelationshipType Name="Distributes" InverseName="Distributed by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Certificate" AllowedFileTypes=".pdf" />
+        <Category Name="Agreement" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Prospective</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Under Evaluation</Name><X>240</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Approved</Name><X>540</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Conditional</Name><X>880</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Disqualified</Name><X>1180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Start Evaluation</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Put on Conditions</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>3</ToStepId><Name>Lift Conditions</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>5</ToStepId><Name>Disqualify</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>5</FromStepId><ToStepId>2</ToStepId><Name>Re-evaluate</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>bottom-2</ToAnchorId><WaypointsJson>[{"X":1220,"Y":260},{"X":360,"Y":260}]</WaypointsJson><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Prospective</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Supplier Type</Name><Description>Kinds of supplier.</Description><Item>Manufacturer</Item><Item>Distributor</Item><Item>Contract Manufacturer</Item><Item>Raw Material</Item><Item>Service Provider</Item></Picklist>
+    <Picklist Source="Manual"><Name>Supplier Rating</Name><Description>How a supplier is rated.</Description><Item>A</Item><Item>B</Item><Item>C</Item><Item>D</Item></Picklist>
+    <Picklist Source="Manual"><Name>Quality Certifications</Name><Description>Quality and management system certifications.</Description><Item>ISO 9001</Item><Item>ISO 14001</Item><Item>ISO 13485</Item><Item>AS9100</Item><Item>IATF 16949</Item><Item>ISO 45001</Item><Item>None</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="acme" step="Approved">
+      <Value field="Name">Acme Fasteners Ltd</Value>
+      <Value field="Supplier Type">Distributor</Value>
+      <Value field="Rating">A</Value>
+      <Value field="Website">https://example.com/acme</Value>
+      <Value field="Country">United Kingdom</Value>
+      <Value field="Payment Terms">Net 30</Value>
+      <Value field="Certifications">ISO 9001</Value>
+      <Value field="Certifications Expire">{Today+300}</Value>
+      <Value field="Next Audit">{Today+120}</Value>
+      <Value field="Buyer">{CurrentUser}</Value>
+      <Row region="Contacts"><Value field="Name">Sam Carter</Value><Value field="Role">Account manager</Value><Value field="Email">sam.carter@example.com</Value></Row>
+      <Link type="Distributes" to="manufacturers:bossard" />
+    </Record>
+    <Record key="precision" step="Conditional">
+      <Value field="Name">Precision Sheet Metal Co.</Value>
+      <Value field="Supplier Type">Contract Manufacturer</Value>
+      <Value field="Rating">C</Value>
+      <Value field="Country">Germany</Value>
+      <Value field="Certifications">ISO 9001|ISO 14001</Value>
+      <Value field="Next Audit">{Today+30}</Value>
+      <Value field="Buyer">{CurrentUser}</Value>
+      <Value field="Notes">Approved on condition that first-pass yield improves; see the open audit findings.</Value>
+      <Row region="Contacts"><Value field="Name">Jonas Weber</Value><Value field="Role">Quality manager</Value><Value field="Email">j.weber@example.com</Value></Row>
+    </Record>
+    <Record key="newco" step="Under Evaluation">
+      <Value field="Name">Northwind Plastics</Value>
+      <Value field="Supplier Type">Manufacturer</Value>
+      <Value field="Country">Canada</Value>
+      <Value field="Buyer">{CurrentUser}</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

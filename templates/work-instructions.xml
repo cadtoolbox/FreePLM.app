@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Work instructions: how to do an operation, step by step, released with revisions. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Work Instructions</Title>
+    <Description>Step-by-step work instructions with revisions: each step with its instruction, what to check and cautions, plus the tools and safety equipment needed.</Description>
+    <Version>1.0</Version>
+    <Category>Manufacturing</Category>
+    <SortOrder>1</SortOrder>
+  </Template>
+  <Module>
+    <Name>Work Instructions</Name>
+    <Description>How to do an operation, step by step, with the tools, safety equipment and checks.</Description>
+    <Icon>list-ordered</Icon>
+    <EntryName>Work Instruction</EntryName>
+    <NumberFieldLabel>Instruction Number</NumberFieldLabel>
+    <NumberPattern>WI-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Lifecycle</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>Alpha</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>WI</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+    <StepAfterChangeReviseId>1</StepAfterChangeReviseId>
+    <StepAfterChangeReleaseId>3</StepAfterChangeReleaseId>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Operation</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The operation or station it's for.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Tools</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Safety Equipment</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Safety Equipment</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Steps</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="7"><Label>Step</Label><FieldType>Integer</FieldType><IsRequired>true</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="8"><Label>Instruction</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>1000</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="9"><Label>Check</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>500</MaxLength><HelperText>What to check before moving on.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="10"><Label>Caution</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>500</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Routings</Name>
+      <UrlName>routings</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>routings</RelationshipModuleTemplate>
+      <RelationshipType Name="Uses instruction" InverseName="Used in routing" Reverse="true" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Instruction" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Photo" AllowedFileTypes=".jpg,.jpeg,.png,.heic,.webp" />
+        <Category Name="Video" AllowedFileTypes=".mp4,.mov,.webm" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+      <FilesControl RequireCheckOut="True" EditableSteps="1" />
+    </Tab>
+    <Tab>
+      <Name>Changes</Name>
+      <UrlName>changes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Changes</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Review</Name><X>220</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Released</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Obsolete</Name><X>520</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><WaypointsJson>[{"X":560,"Y":200}]</WaypointsJson><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+    <Actions>
+      <Action>
+        <FromStepId>2</FromStepId>
+        <ToStepId>3</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReleaseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>3</FromStepId>
+        <ToStepId>1</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReviseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+    </Actions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Safety Equipment</Name><Description>Personal protective equipment.</Description><Item>Safety glasses</Item><Item>Gloves</Item><Item>Hearing protection</Item><Item>Safety shoes</Item><Item>ESD strap</Item><Item>Face shield</Item><Item>Respirator</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="assembly" step="Released">
+      <Value field="Title">Assemble main frame bracket</Value>
+      <Value field="Operation">Op 30, assembly</Value>
+      <Value field="Tools">Torque driver set to 6 Nm; thread locker (medium strength).</Value>
+      <Value field="Safety Equipment">Safety glasses|Gloves</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Row region="Steps"><Value field="Step">1</Value><Value field="Instruction">Place the bracket in the fixture, bend side down.</Value><Value field="Check">Bracket seated flat</Value></Row>
+      <Row region="Steps"><Value field="Step">2</Value><Value field="Instruction">Apply one drop of thread locker to each bolt.</Value><Value field="Caution">Keep thread locker off the plate face.</Value></Row>
+      <Row region="Steps"><Value field="Step">3</Value><Value field="Instruction">Fit the plate and tighten the four bolts crosswise to 6 Nm.</Value><Value field="Check">Mark each bolt with the torque pen</Value></Row>
+    </Record>
+  </Examples>
+</FreePLMModule>

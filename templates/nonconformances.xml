@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Nonconformances (NCR): record product that doesn't meet its requirements and decide what to do with it. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Nonconformances (NCR)</Title>
+    <Description>Nonconformance reports: what was found, where, how much is affected, containment, and the material review board's disposition.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>2</SortOrder>
+  </Template>
+  <Module>
+    <Name>Nonconformances</Name>
+    <Description>Product or material that doesn't meet its requirements: what, where, how much, and the disposition.</Description>
+    <Icon>octagon-alert</Icon>
+    <EntryName>Nonconformance</EntryName>
+    <NumberFieldLabel>NCR Number</NumberFieldLabel>
+    <NumberPattern>NCR-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>NCR</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Found In</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Nonconformance Source</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Found</Label><FieldType>Date</FieldType><IsRequired>true</IsRequired><DefaultValue>{Today}</DefaultValue><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Found By</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Item</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The item number and revision affected.</HelperText><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Supplier</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>When the supplier caused it.</HelperText><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Lot / Serial</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Quantity Affected</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Requirement</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What it should have been: the drawing, specification or standard.</HelperText><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Actual</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What was found.</HelperText><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Severity</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Medium</DefaultValue><PicklistName>Quality Severity</PicklistName><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Disposition</Name>
+      <UrlName>disposition</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="12"><Label>Containment</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What was done straight away: stock quarantined, other lots checked.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="13"><Label>Disposition</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>NCR Disposition</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Disposition Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="15"><Label>Cost</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><HelperText>Scrap, rework and other costs of the nonconformance.</HelperText><DecimalPlaces>2</DecimalPlaces><Unit>USD</Unit><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="16"><Label>CAPA Needed</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Concerns" InverseName="Concerned by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>CAPA</Name>
+      <UrlName>capa</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>capa</RelationshipModuleTemplate>
+      <RelationshipType Name="Escalated to" InverseName="Escalated from" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Photo" AllowedFileTypes=".jpg,.jpeg,.png,.heic,.webp" />
+        <Category Name="Report" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Open</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Material Review</Name><X>200</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Dispositioned</Name><X>500</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Closed</Name><X>800</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Send to Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Disposition</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Open</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Nonconformance Source</Name><Description>Where a nonconformance was found.</Description><Item>Receiving inspection</Item><Item>In process</Item><Item>Final inspection</Item><Item>Customer return</Item><Item>Supplier</Item><Item>Audit</Item><Item>Field</Item></Picklist>
+    <Picklist Source="Manual"><Name>NCR Disposition</Name><Description>What happens to nonconforming product.</Description><Item>Use as is</Item><Item>Rework</Item><Item>Repair</Item><Item>Scrap</Item><Item>Return to supplier</Item></Picklist>
+    <Picklist Source="Manual"><Name>Quality Severity</Name><Description>How serious a quality issue is.</Description><Item>Low</Item><Item>Medium</Item><Item>High</Item><Item>Critical</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="burr" step="Dispositioned">
+      <Value field="Title">Burrs on plate edges</Value>
+      <Value field="Found In">Receiving inspection</Value>
+      <Value field="Found">{Today-6}</Value>
+      <Value field="Found By">{CurrentUser}</Value>
+      <Value field="Item">Plate, base, rev A</Value>
+      <Value field="Supplier">Precision Sheet Metal Co.</Value>
+      <Value field="Lot / Serial">PO 7781</Value>
+      <Value field="Quantity Affected">40</Value>
+      <Value field="Requirement">Break all sharp edges, 0.2 mm max.</Value>
+      <Value field="Actual">Sharp burrs on two edges of every plate in the lot.</Value>
+      <Value field="Severity">Medium</Value>
+      <Value field="Containment">Lot quarantined; stock on the shelf checked and clear.</Value>
+      <Value field="Disposition">Rework</Value>
+      <Value field="Disposition Notes">Deburr in house; charge the supplier.</Value>
+      <Value field="Cost">180.00</Value>
+      <Value field="CAPA Needed">True</Value>
+      <Link type="Escalated to" to="capa:deburr" />
+    </Record>
+    <Record key="label">
+      <Value field="Title">Wrong label on two cartons</Value>
+      <Value field="Found In">Final inspection</Value>
+      <Value field="Found">{Today-1}</Value>
+      <Value field="Found By">{CurrentUser}</Value>
+      <Value field="Quantity Affected">2</Value>
+      <Value field="Actual">Cartons labelled with the previous revision.</Value>
+      <Value field="Severity">Low</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

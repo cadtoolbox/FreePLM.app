@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Manufacturer parts: the approved manufacturer list (AML) linking your items to the parts you can buy. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Manufacturer Parts (AML)</Title>
+    <Description>The approved manufacturer list: manufacturer part numbers, their lifecycle status, lead time and price, and the items each is approved for.</Description>
+    <Version>1.0</Version>
+    <Category>Sourcing</Category>
+    <SortOrder>2</SortOrder>
+  </Template>
+  <Module>
+    <Name>Manufacturer Parts</Name>
+    <Description>Manufacturer part numbers approved for your items, with their lifecycle status, lead time and price.</Description>
+    <Icon>cpu</Icon>
+    <EntryName>Manufacturer Part</EntryName>
+    <NumberFieldLabel>Manufacturer Part Record</NumberFieldLabel>
+    <NumberPattern>MPN-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>MPN</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Manufacturer Part Number</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>100</MaxLength><CaseFormatting>Uppercase</CaseFormatting><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Description</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Part Status</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Active</DefaultValue><HelperText>The manufacturer's status for the part. NRND: not recommended for new designs.</HelperText><PicklistName>Part Lifecycle Status</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Preferred</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><HelperText>Use this one first when an item has several approved parts.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>RoHS Compliant</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Datasheet</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Lead Time</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><Unit>days</Unit><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Minimum Order Quantity</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Unit Price</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><DecimalPlaces>4</DecimalPlaces><Unit>USD</Unit><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Approved For</Name>
+      <UrlName>approved-for</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Approved for" InverseName="Approved manufacturer parts" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Manufacturer</Name>
+      <UrlName>manufacturer</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>manufacturers</RelationshipModuleTemplate>
+      <RelationshipType Name="Made by" InverseName="Makes" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Datasheet" AllowedFileTypes=".pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Proposed</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Approved</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Restricted</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Disqualified</Name><X>820</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Restrict</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>2</ToStepId><Name>Lift Restriction</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Disqualify</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Part Lifecycle Status</Name><Description>A manufacturer's lifecycle status for a part.</Description><Item>Active</Item><Item>NRND</Item><Item>Last Time Buy</Item><Item>Obsolete</Item></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="screw" step="Approved">
+      <Value field="Manufacturer Part Number">1-ISO4762-M5X12-A2</Value>
+      <Value field="Description">Socket head cap screw M5 x 12, A2 stainless</Value>
+      <Value field="Part Status">Active</Value>
+      <Value field="Preferred">True</Value>
+      <Value field="RoHS Compliant">True</Value>
+      <Value field="Lead Time">5</Value>
+      <Value field="Minimum Order Quantity">100</Value>
+      <Value field="Unit Price">0.0850</Value>
+      <Link type="Made by" to="manufacturers:bossard" />
+    </Record>
+    <Record key="connector" step="Restricted">
+      <Value field="Manufacturer Part Number">1-776087-1</Value>
+      <Value field="Description">Connector, 23 way, sealed</Value>
+      <Value field="Part Status">NRND</Value>
+      <Value field="RoHS Compliant">True</Value>
+      <Value field="Lead Time">42</Value>
+      <Value field="Unit Price">6.2000</Value>
+      <Link type="Made by" to="manufacturers:te" />
+    </Record>
+  </Examples>
+</FreePLMModule>

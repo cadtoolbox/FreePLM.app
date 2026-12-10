@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): FMEA: failure mode and effects analysis for a design or a process, released with revisions. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>FMEA</Title>
+    <Description>Design and process FMEA with revisions: each failure mode with its effect, cause and controls, rated for severity, occurrence and detection, and the actions taken.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>6</SortOrder>
+  </Template>
+  <Module>
+    <Name>FMEA</Name>
+    <Description>Failure mode and effects analyses: how a design or process can fail, how bad it is, and what's done about it.</Description>
+    <Icon>triangle-alert</Icon>
+    <EntryName>FMEA</EntryName>
+    <NumberFieldLabel>FMEA Number</NumberFieldLabel>
+    <NumberPattern>FMEA-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Lifecycle</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>Alpha</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>FMEA</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+    <StepAfterChangeReviseId>1</StepAfterChangeReviseId>
+    <StepAfterChangeReleaseId>3</StepAfterChangeReleaseId>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>FMEA Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>FMEA Type</PicklistName><DisplayAsRadio>true</DisplayAsRadio><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Scope</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>The system, part or process covered, and what's left out.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Team</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Failure Modes</Name>
+      <UrlName>failure-modes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="6"><Label>Failure Modes</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><HelperText>Severity, Occurrence and Detection are rated 1 to 10; RPN is the three multiplied together.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="7"><Label>Function / Step</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>300</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="8"><Label>Failure Mode</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>300</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="9"><Label>Effect</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>300</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="10"><Label>Severity</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>1</MinValue><MaxValue>10</MaxValue><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="11"><Label>Cause</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>300</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="12"><Label>Occurrence</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>1</MinValue><MaxValue>10</MaxValue><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="13"><Label>Current Controls</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>300</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Detection</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>1</MinValue><MaxValue>10</MaxValue><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>RPN</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>1</MinValue><MaxValue>1000</MaxValue><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>Action Priority</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Action Priority</PicklistName><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="17"><Label>Recommended Action</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>500</MaxLength><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="18"><Label>Action Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Users</PicklistName><SortOrder>11</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="19"><Label>Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>12</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Concerns" InverseName="Concerned by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>CAPA</Name>
+      <UrlName>capa</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>capa</RelationshipModuleTemplate>
+      <RelationshipType Name="Escalated to" InverseName="Escalated from" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Worksheet" AllowedFileTypes=".xlsx,.xls,.csv,.pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+      <FilesControl RequireCheckOut="False" EditableSteps="1" />
+    </Tab>
+    <Tab>
+      <Name>Changes</Name>
+      <UrlName>changes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Changes</TabType>
+      <SortOrder>5</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Review</Name><X>220</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Released</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Obsolete</Name><X>520</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><WaypointsJson>[{"X":560,"Y":200}]</WaypointsJson><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+    <Actions>
+      <Action>
+        <FromStepId>2</FromStepId>
+        <ToStepId>3</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReleaseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>3</FromStepId>
+        <ToStepId>1</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReviseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+    </Actions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>FMEA Type</Name><Description>Design or process FMEA.</Description><Item>Design</Item><Item>Process</Item></Picklist>
+    <Picklist Source="Manual"><Name>Action Priority</Name><Description>AIAG-VDA action priority.</Description><Item>High</Item><Item>Medium</Item><Item>Low</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="bracket" step="Released">
+      <Value field="Title">Main frame bracket design FMEA</Value>
+      <Value field="FMEA Type">Design</Value>
+      <Value field="Scope">The bracket, its bolts and the frame interface.</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Row region="Failure Modes"><Value field="Function / Step">Hold the frame to the base</Value><Value field="Failure Mode">Bolts loosen</Value><Value field="Effect">Frame rattles, then comes loose</Value><Value field="Severity">8</Value><Value field="Cause">Vibration; no thread locking</Value><Value field="Occurrence">5</Value><Value field="Current Controls">Torque check at assembly</Value><Value field="Detection">6</Value><Value field="RPN">240</Value><Value field="Action Priority">High</Value><Value field="Recommended Action">Pre-coated bolts</Value><Value field="Action Owner">{CurrentUser}</Value><Value field="Due">{Today+20}</Value></Row>
+      <Row region="Failure Modes"><Value field="Function / Step">Hold the frame to the base</Value><Value field="Failure Mode">Bracket cracks</Value><Value field="Effect">Frame comes loose</Value><Value field="Severity">9</Value><Value field="Cause">Fatigue at the bend</Value><Value field="Occurrence">2</Value><Value field="Current Controls">Vibration test</Value><Value field="Detection">3</Value><Value field="RPN">54</Value><Value field="Action Priority">Low</Value></Row>
+      <Link type="Escalated to" to="capa:threadlock" />
+    </Record>
+  </Examples>
+</FreePLMModule>

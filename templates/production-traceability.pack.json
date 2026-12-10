@@ -1,0 +1,36 @@
+{
+  "id": "production-traceability",
+  "title": "Production traceability pack",
+  "description": "Serialized units with their as-built parts, and the production test records of each unit, installed already connected.",
+  "icon": "barcode",
+  "version": "1.0",
+  "category": "Manufacturing",
+  "sortOrder": 6,
+  "templates": [
+    "units",
+    "test-records"
+  ],
+  "summary": [
+    "a test record links the unit it tested, and each unit's Test Records tab shows every test it went through.",
+    "Units link the Item Master item they're built from, when your site has an Item Master."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "units",
+        "tab": "Test Records",
+        "target": "test-records"
+      },
+      {
+        "module": "units",
+        "tab": "Item",
+        "target": "item-master"
+      },
+      {
+        "module": "test-records",
+        "tab": "Unit",
+        "target": "units"
+      }
+    ]
+  }
+}

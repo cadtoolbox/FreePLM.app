@@ -4,7 +4,7 @@
   <Template>
     <Title>Change order (ECO)</Title>
     <Description>Lists the affected items, gets approved, revises them, has the change owner review the finished work, and releases them together, with effectivity and disposition.</Description>
-    <Version>2.5</Version>
+    <Version>2.6</Version>
     <Category>Change management</Category>
     <SortOrder>2</SortOrder>
   </Template>
@@ -147,10 +147,10 @@
       <Step id="2"><Name>Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
       <Step id="3"><Name>Approved</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
       <Step id="4"><Name>In Work</Name><X>740</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="8"><Name>Implementation Review</Name><X>740</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="5"><Name>Implemented</Name><X>1020</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="8"><Name>Implementation Review</Name><X>740</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Implemented</Name><X>1020</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
       <Step id="6"><Name>Closed</Name><X>1020</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>6</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="7"><Name>Cancelled</Name><X>180</X><Y>280</Y><Width>160</Width><Height>80</Height><SortOrder>7</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="7"><Name>Cancelled</Name><X>180</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>7</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
     </Steps>
     <Transitions>
       <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>

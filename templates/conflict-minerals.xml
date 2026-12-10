@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Conflict minerals: collect and review suppliers' CMRT and EMRT reports. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Conflict Minerals (CMRT)</Title>
+    <Description>Conflict minerals reporting templates from suppliers: which of tin, tantalum, tungsten and gold they use, the smelters, and whether those are RMAP conformant.</Description>
+    <Version>1.0</Version>
+    <Category>Compliance</Category>
+    <SortOrder>2</SortOrder>
+  </Template>
+  <Module>
+    <Name>Conflict Minerals</Name>
+    <Description>Suppliers' conflict minerals reports (CMRT, EMRT): the minerals they use and the smelters they come from.</Description>
+    <Icon>gem</Icon>
+    <EntryName>Minerals Report</EntryName>
+    <NumberFieldLabel>Report Number</NumberFieldLabel>
+    <NumberPattern>CMRT-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>CMRT</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Supplier</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Report Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>CMRT</DefaultValue><PicklistName>Minerals Report Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Template Version</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><HelperText>The RMI template version, e.g. 6.5.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Reporting Year</Label><FieldType>Integer</FieldType><IsRequired>true</IsRequired><MinValue>2010</MinValue><MaxValue>2100</MaxValue><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Declaration Scope</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Declaration Scope</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Minerals Used</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>The minerals the supplier says are needed in its products.</HelperText><PicklistName>Conflict Mineral</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Received</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Status</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Not reviewed</DefaultValue><PicklistName>Minerals Status</PicklistName><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Follow-up</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What was asked of the supplier, and their answer.</HelperText><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Reviewer</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Smelters</Name>
+      <UrlName>smelters</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="11"><Label>Smelters</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="12"><Label>Mineral</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Conflict Mineral</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="13"><Label>Smelter</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Smelter ID</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><CaseFormatting>Uppercase</CaseFormatting><HelperText>The RMI smelter ID, e.g. CID001070.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>Country</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>RMAP Conformant</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><ShowCount>true</ShowCount><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Declares" InverseName="Declared in" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Report" AllowedFileTypes=".xlsx,.xls,.pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Requested</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Received</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Reviewed</Name><X>480</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Follow-up</Name><X>780</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Receive</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Accept</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Follow Up</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>3</ToStepId><Name>Resolve</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>1</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Minerals Report Type</Name><Description>RMI reporting templates.</Description><Item>CMRT</Item><Item>EMRT</Item><Item>PRT</Item></Picklist>
+    <Picklist Source="Manual"><Name>Declaration Scope</Name><Description>What a minerals report covers.</Description><Item>Company</Item><Item>Product (or list of products)</Item><Item>User defined</Item></Picklist>
+    <Picklist Source="Manual"><Name>Conflict Mineral</Name><Description>Minerals covered by the RMI templates.</Description><Item>Tin</Item><Item>Tantalum</Item><Item>Tungsten</Item><Item>Gold</Item><Item>Cobalt</Item><Item>Mica</Item><Item>Copper</Item><Item>Graphite</Item><Item>Lithium</Item><Item>Nickel</Item></Picklist>
+    <Picklist Source="Manual"><Name>Minerals Status</Name><Description>The result of reviewing a minerals report.</Description><Item>Not reviewed</Item><Item>All smelters conformant</Item><Item>Some smelters not conformant</Item><Item>Incomplete</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="acme2025" step="Follow-up">
+      <Value field="Supplier">Acme Fasteners Ltd</Value>
+      <Value field="Report Type">CMRT</Value>
+      <Value field="Template Version">6.5</Value>
+      <Value field="Reporting Year">2025</Value>
+      <Value field="Declaration Scope">Company</Value>
+      <Value field="Minerals Used">Tin|Gold</Value>
+      <Value field="Received">{Today-30}</Value>
+      <Value field="Status">Some smelters not conformant</Value>
+      <Value field="Reviewer">{CurrentUser}</Value>
+      <Value field="Follow-up">Asked for a plan to move away from the non-conformant tin smelter.</Value>
+      <Row region="Smelters"><Value field="Mineral">Tin</Value><Value field="Smelter">Example Tin Smelter A</Value><Value field="Smelter ID">CID000001</Value><Value field="Country">Indonesia</Value><Value field="RMAP Conformant">True</Value></Row>
+      <Row region="Smelters"><Value field="Mineral">Tin</Value><Value field="Smelter">Example Tin Smelter B</Value><Value field="Smelter ID">CID000002</Value><Value field="Country">Myanmar</Value><Value field="RMAP Conformant">False</Value></Row>
+      <Row region="Smelters"><Value field="Mineral">Gold</Value><Value field="Smelter">Example Gold Refiner</Value><Value field="Smelter ID">CID000003</Value><Value field="Country">Switzerland</Value><Value field="RMAP Conformant">True</Value></Row>
+    </Record>
+  </Examples>
+</FreePLMModule>

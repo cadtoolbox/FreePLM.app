@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Substances: the restricted and declarable substances your material declarations refer to. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Substances</Title>
+    <Description>Restricted and declarable substances with their CAS numbers, and which lists restrict them: RoHS, REACH SVHC, Proposition 65 and others.</Description>
+    <Version>1.0</Version>
+    <Category>Compliance</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Substances</Name>
+    <Description>Restricted and declarable substances, their CAS numbers and the regulations that list them.</Description>
+    <Icon>flask-round</Icon>
+    <EntryName>Substance</EntryName>
+    <NumberFieldLabel>Substance Number</NumberFieldLabel>
+    <NumberPattern>SUB-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>SUB</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Substance</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>CAS Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><HelperText>For example 7439-92-1 for lead.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>EC Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Regulations</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>The lists that restrict or require declaring it.</HelperText><PicklistName>Substance Regulation</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Threshold</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><HelperText>The limit by weight in a homogeneous material, e.g. 0.1.</HelperText><DecimalPlaces>4</DecimalPlaces><Unit>%</Unit><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>RoHS Exemptions</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The RoHS exemptions that allow it, if any, e.g. 6(c).</HelperText><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Date Listed</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><HelperText>When it was added to the candidate list or regulation.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Declarations</Name>
+      <UrlName>declarations</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>material-declarations</RelationshipModuleTemplate>
+      <RelationshipType Name="Contains substance" InverseName="Substance in" Reverse="true" />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Active</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Withdrawn</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Withdraw</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Substance Regulation</Name><Description>Regulations that restrict substances.</Description><Item>EU RoHS</Item><Item>EU REACH SVHC</Item><Item>EU REACH Annex XVII</Item><Item>California Prop 65</Item><Item>TSCA</Item><Item>POPs</Item><Item>China RoHS</Item><Item>IEC 62474 declarable</Item></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="lead">
+      <Value field="Substance">Lead</Value>
+      <Value field="CAS Number">7439-92-1</Value>
+      <Value field="EC Number">231-100-4</Value>
+      <Value field="Regulations">EU RoHS|EU REACH SVHC|California Prop 65</Value>
+      <Value field="Threshold">0.1</Value>
+      <Value field="RoHS Exemptions">6(c), 7(a)</Value>
+    </Record>
+    <Record key="dehp">
+      <Value field="Substance">Bis(2-ethylhexyl) phthalate (DEHP)</Value>
+      <Value field="CAS Number">117-81-7</Value>
+      <Value field="EC Number">204-211-0</Value>
+      <Value field="Regulations">EU RoHS|EU REACH SVHC</Value>
+      <Value field="Threshold">0.1</Value>
+    </Record>
+    <Record key="cadmium">
+      <Value field="Substance">Cadmium</Value>
+      <Value field="CAS Number">7440-43-9</Value>
+      <Value field="EC Number">231-152-8</Value>
+      <Value field="Regulations">EU RoHS|EU REACH Annex XVII</Value>
+      <Value field="Threshold">0.01</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

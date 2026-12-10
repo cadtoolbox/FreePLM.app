@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Customer complaints: record, investigate and answer what customers report. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Customer Complaints</Title>
+    <Description>Customer complaints from receipt to response: what happened, how serious it is, the investigation and what the customer was told.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Customer Complaints</Name>
+    <Description>What customers report: the problem, how serious it is, the investigation and the response.</Description>
+    <Icon>message-circle-warning</Icon>
+    <EntryName>Complaint</EntryName>
+    <NumberFieldLabel>Complaint Number</NumberFieldLabel>
+    <NumberPattern>CMP-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>CMP</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Summary</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>The complaint in one line.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Customer</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Customer Contact</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Received</Label><FieldType>Date</FieldType><IsRequired>true</IsRequired><DefaultValue>{Today}</DefaultValue><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Received Via</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Complaint Channel</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Product</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The product or item number the customer has.</HelperText><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Serial / Lot</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Description</Label><FieldType>Paragraph</FieldType><IsRequired>true</IsRequired><HelperText>What the customer reports, in their words.</HelperText><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Severity</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Medium</DefaultValue><PicklistName>Quality Severity</PicklistName><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Safety Related</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><HelperText>Could the problem hurt someone? Check whether it must be reported to a regulator.</HelperText><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Investigation</Name>
+      <UrlName>investigation</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="12"><Label>Investigation</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What was checked and found.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="13"><Label>Root Cause</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Complaint Confirmed</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Pending</DefaultValue><PicklistName>Yes No Pending</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="15"><Label>Response to Customer</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="16"><Label>Responded</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Concerns" InverseName="Concerned by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Returns</Name>
+      <UrlName>returns</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>returns</RelationshipModuleTemplate>
+      <RelationshipType Name="Raised from" InverseName="Raised" Reverse="true" />
+    </Tab>
+    <Tab>
+      <Name>CAPA</Name>
+      <UrlName>capa</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>capa</RelationshipModuleTemplate>
+      <RelationshipType Name="Escalated to" InverseName="Escalated from" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>5</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Customer Correspondence" AllowedFileTypes="" />
+        <Category Name="Photo" AllowedFileTypes=".jpg,.jpeg,.png,.heic,.webp" />
+        <Category Name="Report" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Received</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Investigating</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Responded</Name><X>540</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Closed</Name><X>840</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Not a Complaint</Name><X>180</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Investigate</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Respond to Customer</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>2</ToStepId><Name>Reopen</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>5</ToStepId><Name>Not a Complaint</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Complaint Channel</Name><Description>How a complaint reached you.</Description><Item>Email</Item><Item>Phone</Item><Item>Website</Item><Item>Sales</Item><Item>Service</Item><Item>Distributor</Item><Item>Other</Item></Picklist>
+    <Picklist Source="Manual"><Name>Quality Severity</Name><Description>How serious a quality issue is.</Description><Item>Low</Item><Item>Medium</Item><Item>High</Item><Item>Critical</Item></Picklist>
+    <Picklist Source="Manual"><Name>Yes No Pending</Name><Description>Yes, No or not known yet.</Description><Item>Yes</Item><Item>No</Item><Item>Pending</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="loose" step="Investigating">
+      <Value field="Summary">Bracket bolts loosen after a few weeks</Value>
+      <Value field="Customer">Harbor Marine Supply</Value>
+      <Value field="Customer Contact">Alex Kim</Value>
+      <Value field="Received">{Today-20}</Value>
+      <Value field="Received Via">Email</Value>
+      <Value field="Product">Bracket, main frame</Value>
+      <Value field="Serial / Lot">Lot 2411</Value>
+      <Value field="Description">Two of four bolts on the main frame bracket were loose after about three weeks at sea.</Value>
+      <Value field="Severity">High</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Investigation">Returned units show the thread-locking compound wasn't applied.</Value>
+      <Value field="Complaint Confirmed">Yes</Value>
+      <Link type="Escalated to" to="capa:threadlock" />
+    </Record>
+    <Record key="scratch" step="Responded">
+      <Value field="Summary">Cover scratched on arrival</Value>
+      <Value field="Customer">Lakeside Instruments</Value>
+      <Value field="Received">{Today-9}</Value>
+      <Value field="Received Via">Phone</Value>
+      <Value field="Product">Cover, top</Value>
+      <Value field="Description">Visible scratches on the cover of one unit out of 20.</Value>
+      <Value field="Severity">Low</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Complaint Confirmed">Yes</Value>
+      <Value field="Response to Customer">Replacement cover shipped; packaging improved.</Value>
+      <Value field="Responded">{Today-4}</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

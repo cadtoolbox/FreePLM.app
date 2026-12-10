@@ -1,0 +1,69 @@
+{
+  "id": "manufacturing",
+  "title": "Manufacturing pack",
+  "description": "Routings, work instructions, tooling and equipment, and calibrations, installed already connected: routings list the work instructions they use, and each piece of equipment shows its calibration history.",
+  "icon": "factory",
+  "version": "1.0",
+  "category": "Manufacturing",
+  "sortOrder": 5,
+  "templates": [
+    "routings",
+    "work-instructions",
+    "equipment",
+    "calibrations"
+  ],
+  "approversLabel": "Manufacturing engineering",
+  "summary": [
+    "a routing's Work Instructions tab links the instructions its operations use, and each instruction shows the routings that use it.",
+    "A calibration links the equipment it calibrates, and the equipment's Calibrations tab shows its history.",
+    "Routings and work instructions are released with revisions, like items, and link Item Master items when your site has an Item Master."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "routings",
+        "tab": "Work Instructions",
+        "target": "work-instructions"
+      },
+      {
+        "module": "routings",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "work-instructions",
+        "tab": "Routings",
+        "target": "routings"
+      },
+      {
+        "module": "equipment",
+        "tab": "Calibrations",
+        "target": "calibrations"
+      },
+      {
+        "module": "equipment",
+        "tab": "Used For",
+        "target": "item-master"
+      },
+      {
+        "module": "calibrations",
+        "tab": "Equipment",
+        "target": "equipment"
+      }
+    ],
+    "approvals": [
+      {
+        "change": "routings",
+        "from": "In Review",
+        "to": "Released",
+        "sendBack": "Draft"
+      },
+      {
+        "change": "work-instructions",
+        "from": "In Review",
+        "to": "Released",
+        "sendBack": "Draft"
+      }
+    ]
+  }
+}
