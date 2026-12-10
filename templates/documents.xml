@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #14): Documents. Controlled documents (specifications, procedures, manuals…) with revisions and checked-out files. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Documents</Title>
+    <Description>Specifications, procedures, work instructions and other controlled documents, with revisions (A, B, C…), checked-out files and their changes.</Description>
+    <Version>1.0</Version>
+    <Category>Documents</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Documents</Name>
+    <Description>Controlled documents: specifications, procedures, work instructions, manuals and reports, with revisions, files and the changes each document has been on.</Description>
+    <Icon>file-text</Icon>
+    <EntryName>Document</EntryName>
+    <NumberFieldLabel>Document Number</NumberFieldLabel>
+    <NumberPattern>DOC-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Lifecycle</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>Alpha</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>DOC</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+    <StepAfterChangeReviseId>1</StepAfterChangeReviseId>
+    <StepAfterChangeReleaseId>3</StepAfterChangeReleaseId>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>The document's title, e.g. "Incoming inspection procedure".</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Document Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Document Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><HelperText>Keeps the document up to date. Starts as whoever creates it.</HelperText><PicklistName>Users</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Effective Date</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><HelperText>When this revision takes effect.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Abstract</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What the document covers, in a few sentences.</HelperText><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Document" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.odt,.ods,.txt,.md" />
+        <Category Name="Source File" AllowedFileTypes="" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+      <FilesControl RequireCheckOut="True" EditableSteps="1" />
+    </Tab>
+    <Tab>
+      <Name>Changes</Name>
+      <UrlName>changes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Changes</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>In Work</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Review</Name><X>240</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Released</Name><X>540</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Obsolete</Name><X>580</X><Y>260</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode><BlockWhileCheckedOut>true</BlockWhileCheckedOut></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Work</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><WaypointsJson>[{"X":580,"Y":200}]</WaypointsJson><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom-2</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+    <Actions>
+      <Action>
+        <FromStepId>2</FromStepId>
+        <ToStepId>3</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReleaseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>3</FromStepId>
+        <ToStepId>1</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReviseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+    </Actions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Document Type</Name><Description>Kinds of controlled documents.</Description><Item>Specification</Item><Item>Procedure</Item><Item>Work Instruction</Item><Item>Drawing</Item><Item>Manual</Item><Item>Report</Item><Item>Other</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="inspection" step="Released">
+      <Value field="Title">Incoming inspection procedure</Value>
+      <Value field="Document Type">Procedure</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Effective Date">{Today}</Value>
+      <Value field="Abstract">How received parts are sampled, measured and accepted or rejected before they go into stock.</Value>
+    </Record>
+    <Record key="spec">
+      <Value field="Title">Motor bracket specification</Value>
+      <Value field="Document Type">Specification</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Abstract">Loads, materials and finish the motor bracket must meet.</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #117): Requirements: what a product must do, with revisions, linked to the requirements they come from, the items that satisfy them and the test cases that verify them. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Requirements</Title>
+    <Description>Requirements with revisions (A, B, C…), traced to the requirements they come from, the items that satisfy them and the test cases that verify them.</Description>
+    <Version>1.0</Version>
+    <Category>Requirements and verification</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Requirements</Name>
+    <Description>What the product must do: each requirement with its rationale and acceptance criteria, where it comes from, what satisfies it and how it is verified.</Description>
+    <Icon>list-checks</Icon>
+    <EntryName>Requirement</EntryName>
+    <NumberFieldLabel>Requirement Number</NumberFieldLabel>
+    <NumberPattern>REQ-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Lifecycle</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>Alpha</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>REQ</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+    <StepAfterChangeReviseId>1</StepAfterChangeReviseId>
+    <StepAfterChangeReleaseId>3</StepAfterChangeReleaseId>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>A short name, e.g. "Battery life".</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Requirement</Label><FieldType>Paragraph</FieldType><IsRequired>true</IsRequired><HelperText>What must be true, in one testable "shall" statement.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Rationale</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>Why the requirement exists.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Acceptance Criteria</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>How you will know it is met.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Priority</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Must</DefaultValue><PicklistName>Requirement Priority</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Requirement Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Requirement Type</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Source</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>Where it comes from: a customer, a standard, a regulation, a parent requirement.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><HelperText>Keeps the requirement up to date. Starts as whoever creates it.</HelperText><PicklistName>Users</PicklistName><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Derived From</Name>
+      <UrlName>derived-from</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleSelf>true</RelationshipModuleSelf>
+      <RelationshipType Name="Derived from" InverseName="Derived to" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Satisfied By</Name>
+      <UrlName>satisfied-by</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Satisfied by" InverseName="Satisfies" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Verified By</Name>
+      <UrlName>verified-by</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>test-cases</RelationshipModuleTemplate>
+      <RelationshipType Name="Verified by" InverseName="Verifies" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Document" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Evidence" AllowedFileTypes="" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+      <FilesControl RequireCheckOut="False" EditableSteps="1" />
+    </Tab>
+    <Tab>
+      <Name>Changes</Name>
+      <UrlName>changes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Changes</TabType>
+      <SortOrder>5</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Review</Name><X>240</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Released</Name><X>540</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Obsolete</Name><X>580</X><Y>260</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><WaypointsJson>[{"X":580,"Y":200}]</WaypointsJson><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom-2</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+    <Actions>
+      <Action>
+        <FromStepId>2</FromStepId>
+        <ToStepId>3</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReleaseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>3</FromStepId>
+        <ToStepId>1</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReviseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+    </Actions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Requirement Priority</Name><Description>How much a requirement matters.</Description><Item>Must</Item><Item>Should</Item><Item>Could</Item></Picklist>
+    <Picklist Source="Manual"><Name>Requirement Type</Name><Description>Kinds of requirements.</Description><Item>Functional</Item><Item>Performance</Item><Item>Interface</Item><Item>Environmental</Item><Item>Regulatory</Item><Item>Safety</Item><Item>Usability</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. Links to test cases need the Test Cases template (the pack adds both). -->
+  <Examples>
+    <Record key="sys-1" step="Released">
+      <Value field="Title">Portable operation</Value>
+      <Value field="Requirement">The device shall run on its own battery, without mains power.</Value>
+      <Value field="Rationale">Customers use it in the field.</Value>
+      <Value field="Acceptance Criteria">Runs all functions with the charger unplugged.</Value>
+      <Value field="Priority">Must</Value>
+      <Value field="Requirement Type">Functional</Value>
+      <Value field="Source">Customer specification, section 3</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+    </Record>
+    <Record key="battery" step="Released">
+      <Value field="Title">Battery life</Value>
+      <Value field="Requirement">The device shall run for at least 8 hours on a full charge in normal use.</Value>
+      <Value field="Rationale">One working day without charging.</Value>
+      <Value field="Acceptance Criteria">8 hours or more in the standard duty cycle test.</Value>
+      <Value field="Priority">Must</Value>
+      <Value field="Requirement Type">Performance</Value>
+      <Value field="Source">Derived from Portable operation</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Link type="Derived from" to="sys-1" />
+      <Link type="Verified by" to="test-cases:battery-test" />
+    </Record>
+    <Record key="ip">
+      <Value field="Title">Water resistance</Value>
+      <Value field="Requirement">The enclosure shall meet IP54.</Value>
+      <Value field="Acceptance Criteria">Passes the IP54 test per IEC 60529.</Value>
+      <Value field="Priority">Should</Value>
+      <Value field="Requirement Type">Environmental</Value>
+      <Value field="Source">Customer specification, section 5</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Link type="Verified by" to="test-cases:ip-test" />
+    </Record>
+  </Examples>
+</FreePLMModule>

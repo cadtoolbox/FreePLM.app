@@ -29,6 +29,78 @@
       "version": "2.5",
       "minAppVersion": "00.000.090",
       "sortOrder": 2
+    },
+    {
+      "id": "documents",
+      "title": "Documents",
+      "description": "Specifications, procedures, work instructions and other controlled documents, with revisions (A, B, C…), checked-out files and their changes.",
+      "category": "Documents",
+      "icon": "file-text",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "requirements",
+      "title": "Requirements",
+      "description": "Requirements with revisions (A, B, C…), traced to the requirements they come from, the items that satisfy them and the test cases that verify them.",
+      "category": "Requirements and verification",
+      "icon": "list-checks",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "test-cases",
+      "title": "Test Cases",
+      "description": "Test cases with revisions, their steps and expected results, a history of every run, and the requirements they verify.",
+      "category": "Requirements and verification",
+      "icon": "flask-conical",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "test-plans",
+      "title": "Test Plans",
+      "description": "Test plans: the scope, environment and dates of a round of testing, and the test cases it includes, approved before testing starts.",
+      "category": "Requirements and verification",
+      "icon": "clipboard-list",
+      "version": "1.0",
+      "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    }
+  ],
+  "packs": [
+    {
+      "id": "change-management",
+      "title": "Change management pack",
+      "description": "An Item Master, change requests and change orders, installed already connected: change orders control item revisions, requests accept released items, an approved request makes change orders numbered after it, the change owner reviews the items before they're released, and items a change order makes obsolete move to Obsolete.",
+      "category": "Change management",
+      "icon": "package",
+      "version": "1.3",
+      "sortOrder": 0,
+      "templates": [
+        "item-master",
+        "change-request",
+        "change-order"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "requirements-verification",
+      "title": "Requirements and verification pack",
+      "description": "Requirements, test cases and test plans, installed already connected: requirements trace to the requirements they're derived from, the Item Master items that satisfy them and the test cases that verify them; test plans list the test cases they include, and each test case keeps the result of every run.",
+      "category": "Requirements and verification",
+      "icon": "list-checks",
+      "version": "1.0",
+      "sortOrder": 1,
+      "templates": [
+        "requirements",
+        "test-cases",
+        "test-plans"
+      ],
+      "minAppVersion": "00.000.098"
     }
   ]
 }
