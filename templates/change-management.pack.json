@@ -1,0 +1,30 @@
+{
+  "id": "change-management",
+  "title": "Change management pack",
+  "description": "An Item Master, change requests and change orders, installed already connected: change orders control item revisions, requests accept released items, an approved request makes change orders numbered after it, the change owner reviews the items before they're released, and items a change order makes obsolete move to Obsolete.",
+  "icon": "package",
+  "version": "1.3",
+  "category": "Change management",
+  "sortOrder": 0,
+  "templates": [ "item-master", "change-request", "change-order" ],
+  "approversLabel": "Change board",
+  "summary": [
+    "the change order controls the Item Master's revisions, the change request accepts released items and shows a Create change order button once approved, and change orders made from a request are numbered after it.",
+    "The Item Master's BOM takes Item Master records, and items a change order makes obsolete move to Obsolete."
+  ],
+  "connections": {
+    "changeControl": [ { "items": "item-master", "by": "change-order" } ],
+    "createOrder": [ { "request": "change-request", "order": "change-order", "steps": [ "Approved" ] } ],
+    "linkedNumbers": [ { "order": "change-order", "pattern": "{Prefix}{ParentSequence}-{ChildSequence}" } ],
+    "addFrom": [ { "change": "change-request", "items": "item-master", "steps": [ "Released" ] } ],
+    "bomChildren": [ { "module": "item-master", "children": [ "item-master" ] } ],
+    "approvals": [ { "change": "change-request", "from": "Review", "to": "Approved", "sendBack": "Draft" },
+                   { "change": "change-order", "from": "Review", "to": "Approved", "sendBack": "Draft" } ],
+    "moveItems": [ { "change": "change-order", "from": "Implementation Review", "to": "Implemented", "items": "item-master",
+                     "itemFrom": "Released", "itemTo": "Obsolete", "itemTransition": "Make Obsolete", "lineTypes": [ "Obsolete", "Replace" ] } ],
+    "itemsReady": [ { "change": "change-order", "from": "In Work", "to": "Implementation Review", "items": "item-master",
+                      "steps": [ "In Review" ], "lineTypes": [ "Revise", "NewItem" ] },
+                    { "change": "change-order", "from": "Implementation Review", "to": "Implemented", "items": "item-master",
+                      "steps": [ "In Review" ], "lineTypes": [ "Revise", "NewItem" ], "blockApprovals": true } ]
+  }
+}

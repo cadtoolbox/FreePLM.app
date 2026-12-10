@@ -1,0 +1,29 @@
+{
+  "id": "requirements-verification",
+  "title": "Requirements and verification pack",
+  "description": "Requirements, test cases and test plans, installed already connected: requirements trace to the requirements they're derived from, the Item Master items that satisfy them and the test cases that verify them; test plans list the test cases they include, and each test case keeps the result of every run.",
+  "icon": "list-checks",
+  "version": "1.0",
+  "category": "Requirements and verification",
+  "sortOrder": 1,
+  "templates": [ "requirements", "test-cases", "test-plans" ],
+  "approversLabel": "Reviewers",
+  "summary": [
+    "a requirement's Verified By tab links test cases, and each test case shows the requirements it verifies; a test plan's Test Cases tab lists the test cases it includes.",
+    "Requirements link to the requirements they're derived from and, when your site has an Item Master, to the items that satisfy them.",
+    "Requirements and test cases are released with revisions, like items."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      { "module": "requirements", "tab": "Verified By", "target": "test-cases" },
+      { "module": "requirements", "tab": "Satisfied By", "target": "item-master" },
+      { "module": "test-cases", "tab": "Verifies", "target": "requirements" },
+      { "module": "test-plans", "tab": "Test Cases", "target": "test-cases" }
+    ],
+    "approvals": [
+      { "change": "requirements", "from": "In Review", "to": "Released", "sendBack": "Draft" },
+      { "change": "test-cases", "from": "In Review", "to": "Released", "sendBack": "Draft" },
+      { "change": "test-plans", "from": "In Review", "to": "Approved", "sendBack": "Draft" }
+    ]
+  }
+}
