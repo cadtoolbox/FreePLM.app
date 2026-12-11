@@ -4,7 +4,7 @@
   <Template>
     <Title>Serialized Units (As-Built)</Title>
     <Description>Serial-numbered units as built: the item and revision, the build and ship dates, the customer, and the serial or lot of every part fitted.</Description>
-    <Version>1.0</Version>
+    <Version>1.2</Version>
     <Category>Manufacturing</Category>
     <SortOrder>4</SortOrder>
   </Template>
@@ -38,7 +38,7 @@
       <EveryoneCanManage>true</EveryoneCanManage>
       <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
       <Fields>
-          <Field id="1"><Label>Serial Number</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>100</MaxLength><CaseFormatting>Uppercase</CaseFormatting><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="1"><Label>Serial Number</Label><FieldType>Barcode</FieldType><IsRequired>true</IsRequired><MaxLength>100</MaxLength><IsUnique>true</IsUnique><BarcodeSymbology>Code128</BarcodeSymbology><BarcodeShowText>true</BarcodeShowText><BarcodeSize>Medium</BarcodeSize><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="2"><Label>Item</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>The item number.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="3"><Label>Revision</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><CaseFormatting>Uppercase</CaseFormatting><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="4"><Label>Work Order</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
@@ -46,8 +46,10 @@
           <Field id="6"><Label>Customer</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="7"><Label>Sales Order</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="8"><Label>Shipped</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
-          <Field id="9"><Label>Warranty Ends</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
-          <Field id="10"><Label>Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="17"><Label>Shipment Tracking</Label><FieldType>TrackingNumber</FieldType><IsRequired>false</IsRequired><HelperText>The carrier and tracking number of the shipment to the customer.</HelperText><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Warranty Ends</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="18"><Label>Unit Label</Label><FieldType>Barcode</FieldType><IsRequired>false</IsRequired><HelperText>A QR code that opens this unit. Print it with Print Label for the unit or its box.</HelperText><BarcodeSymbology>QRCode</BarcodeSymbology><BarcodeShowText>false</BarcodeShowText><BarcodeSize>Small</BarcodeSize><BarcodeUseRecordUrl>true</BarcodeUseRecordUrl><SortOrder>11</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
       </Fields>
     </Tab>
     <Tab>
@@ -151,6 +153,7 @@
       <Value field="Customer">Harbor Marine Supply</Value>
       <Value field="Sales Order">SO-3310</Value>
       <Value field="Shipped">{Today-7}</Value>
+      <Value field="Shipment Tracking">UPS|1Z999AA10123456784</Value>
       <Value field="Warranty Ends">{Today+723}</Value>
       <Row region="Fitted Parts"><Value field="Find No.">10</Value><Value field="Item">ITM-000002</Value><Value field="Revision">A</Value><Value field="Serial / Lot">Lot 2411</Value><Value field="Quantity">1</Value></Row>
       <Row region="Fitted Parts"><Value field="Find No.">20</Value><Value field="Item">ITM-000001</Value><Value field="Revision">A</Value><Value field="Serial / Lot">Lot B-882</Value><Value field="Quantity">4</Value></Row>

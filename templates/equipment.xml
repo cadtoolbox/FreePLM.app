@@ -4,7 +4,7 @@
   <Template>
     <Title>Tooling and Equipment</Title>
     <Description>Tooling, fixtures, gauges and machines: where each is, its condition, and when it's next due for calibration or maintenance.</Description>
-    <Version>1.0</Version>
+    <Version>1.1</Version>
     <Category>Manufacturing</Category>
     <SortOrder>2</SortOrder>
   </Template>
@@ -42,7 +42,7 @@
           <Field id="2"><Label>Equipment Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Equipment Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="3"><Label>Manufacturer</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="4"><Label>Model</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
-          <Field id="5"><Label>Serial Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Serial Number</Label><FieldType>Barcode</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><HelperText>Type the serial number or scan its barcode.</HelperText><BarcodeSymbology>Code128</BarcodeSymbology><BarcodeShowText>true</BarcodeShowText><BarcodeSize>Medium</BarcodeSize><BarcodeScanOnRecordPage>true</BarcodeScanOnRecordPage><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="6"><Label>Location</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="7"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="8"><Label>Purchased</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
@@ -51,6 +51,7 @@
           <Field id="11"><Label>Calibration Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><HelperText>Updated after each calibration.</HelperText><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="12"><Label>Maintenance Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>11</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
           <Field id="13"><Label>Notes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>12</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Asset Label</Label><FieldType>Barcode</FieldType><IsRequired>false</IsRequired><HelperText>A QR code that opens this record. Print it with Print Label and stick it on the equipment.</HelperText><BarcodeSymbology>QRCode</BarcodeSymbology><BarcodeShowText>false</BarcodeShowText><BarcodeSize>Small</BarcodeSize><BarcodeUseRecordUrl>true</BarcodeUseRecordUrl><SortOrder>13</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
       </Fields>
     </Tab>
     <Tab>
