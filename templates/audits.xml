@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Audits: plan audits and track their findings to closure. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Audits</Title>
+    <Description>Internal, supplier and certification audits: the plan, the team, the findings with their due dates, and the CAPA they lead to.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>4</SortOrder>
+  </Template>
+  <Module>
+    <Name>Audits</Name>
+    <Description>Internal, supplier, customer and certification audits, and their findings.</Description>
+    <Icon>clipboard-check</Icon>
+    <EntryName>Audit</EntryName>
+    <NumberFieldLabel>Audit Number</NumberFieldLabel>
+    <NumberPattern>AUD-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>AUD</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Audit Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Audit Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Standard</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Audit Standard</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Auditee</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The department, process or company audited.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Scope</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Lead Auditor</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Audit Team</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Planned</Label><FieldType>Date</FieldType><IsRequired>true</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Held</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Summary</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Findings</Name>
+      <UrlName>findings</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="11"><Label>Findings</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="12"><Label>No.</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="13"><Label>Finding Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Finding Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Clause</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>Finding</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>1000</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Users</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="17"><Label>Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="18"><Label>Closed</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><ShowCount>true</ShowCount><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>CAPA</Name>
+      <UrlName>capa</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>capa</RelationshipModuleTemplate>
+      <RelationshipType Name="Escalated to" InverseName="Escalated from" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Plan" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Report" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Evidence" AllowedFileTypes="" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Planned</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Progress</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Reporting</Name><X>480</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Follow-up</Name><X>780</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Closed</Name><X>1080</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="6"><Name>Cancelled</Name><X>180</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Start Audit</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Write Report</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Issue Report</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>5</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>6</ToStepId><Name>Cancel</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Audit Type</Name><Description>Kinds of audit.</Description><Item>Internal</Item><Item>Supplier</Item><Item>Customer</Item><Item>Certification</Item><Item>Process</Item><Item>Product</Item></Picklist>
+    <Picklist Source="Manual"><Name>Audit Standard</Name><Description>Standards audited against.</Description><Item>ISO 9001</Item><Item>ISO 14001</Item><Item>ISO 13485</Item><Item>AS9100</Item><Item>IATF 16949</Item><Item>ISO 45001</Item><Item>Internal procedure</Item></Picklist>
+    <Picklist Source="Manual"><Name>Finding Type</Name><Description>How serious an audit finding is.</Description><Item>Major nonconformity</Item><Item>Minor nonconformity</Item><Item>Observation</Item><Item>Opportunity for improvement</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="supplier" step="Follow-up">
+      <Value field="Title">Supplier audit: Precision Sheet Metal Co.</Value>
+      <Value field="Audit Type">Supplier</Value>
+      <Value field="Standard">ISO 9001</Value>
+      <Value field="Auditee">Precision Sheet Metal Co.</Value>
+      <Value field="Scope">Cutting, bending and deburring of sheet metal parts.</Value>
+      <Value field="Lead Auditor">{CurrentUser}</Value>
+      <Value field="Planned">{Today-15}</Value>
+      <Value field="Held">{Today-14}</Value>
+      <Value field="Summary">Deburring isn't checked before parts are packed.</Value>
+      <Row region="Findings"><Value field="No.">1</Value><Value field="Finding Type">Minor nonconformity</Value><Value field="Clause">8.6</Value><Value field="Finding">No final check for burrs before packing.</Value><Value field="Owner">{CurrentUser}</Value><Value field="Due">{Today+30}</Value><Value field="Closed">False</Value></Row>
+      <Row region="Findings"><Value field="No.">2</Value><Value field="Finding Type">Observation</Value><Value field="Clause">7.5</Value><Value field="Finding">Two work instructions at the press brake are out of date.</Value><Value field="Closed">True</Value></Row>
+      <Link type="Escalated to" to="capa:deburr" />
+    </Record>
+    <Record key="internal">
+      <Value field="Title">Internal audit: receiving inspection</Value>
+      <Value field="Audit Type">Internal</Value>
+      <Value field="Standard">ISO 9001</Value>
+      <Value field="Auditee">Goods in</Value>
+      <Value field="Lead Auditor">{CurrentUser}</Value>
+      <Value field="Planned">{Today+21}</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

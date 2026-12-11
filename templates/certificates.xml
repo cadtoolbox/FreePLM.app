@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Certificates: keep certificates and declarations on file and know when they expire. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Certificates</Title>
+    <Description>Certificates and declarations with their expiry dates: ISO certificates, product approvals, declarations of conformity and certificates of conformance.</Description>
+    <Version>1.0</Version>
+    <Category>Compliance</Category>
+    <SortOrder>3</SortOrder>
+  </Template>
+  <Module>
+    <Name>Certificates</Name>
+    <Description>Certificates and declarations on file: who issued them, what they cover and when they expire.</Description>
+    <Icon>award</Icon>
+    <EntryName>Certificate</EntryName>
+    <NumberFieldLabel>Certificate Record</NumberFieldLabel>
+    <NumberPattern>CERT-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>CERT</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Certificate Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Certificate Type</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Standard</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The standard or directive, e.g. ISO 9001:2015 or 2014/35/EU.</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Certificate Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Issued To</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><HelperText>Your company, a supplier, or a product.</HelperText><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Issued By</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The certification body, test lab or company that issued it.</HelperText><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Issued</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Expires</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Scope</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Applies To</Name>
+      <UrlName>applies-to</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Certifies" InverseName="Certified by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Certificate" AllowedFileTypes=".pdf" />
+        <Category Name="Test Report" AllowedFileTypes=".pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Valid</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Expired</Name><X>480</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Withdrawn</Name><X>180</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Make Valid</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Expire</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>2</ToStepId><Name>Renew</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>4</ToStepId><Name>Withdraw</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Certificate Type</Name><Description>Kinds of certificate.</Description><Item>Management system (ISO)</Item><Item>Product certification</Item><Item>EU declaration of conformity</Item><Item>Certificate of conformance</Item><Item>Material certificate</Item><Item>Test report</Item><Item>Calibration certificate</Item><Item>Other</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="iso" step="Valid">
+      <Value field="Title">ISO 9001 certificate</Value>
+      <Value field="Certificate Type">Management system (ISO)</Value>
+      <Value field="Standard">ISO 9001:2015</Value>
+      <Value field="Certificate Number">QMS-123456</Value>
+      <Value field="Issued To">Our company, all sites</Value>
+      <Value field="Issued By">Example Certification Body</Value>
+      <Value field="Issued">{Today-400}</Value>
+      <Value field="Expires">{Today+695}</Value>
+      <Value field="Scope">Design and manufacture of mechanical assemblies.</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+    </Record>
+    <Record key="doc" step="Valid">
+      <Value field="Title">EU declaration of conformity, bracket kit</Value>
+      <Value field="Certificate Type">EU declaration of conformity</Value>
+      <Value field="Standard">2006/42/EC</Value>
+      <Value field="Issued To">Bracket kit</Value>
+      <Value field="Issued By">Our company</Value>
+      <Value field="Issued">{Today-30}</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

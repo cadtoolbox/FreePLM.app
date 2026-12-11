@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Routings: the sequence of operations that makes an item, released with revisions. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Routings</Title>
+    <Description>Manufacturing routings with revisions: the operations in order, each with its work center, setup and run times, tooling and work instruction.</Description>
+    <Version>1.0</Version>
+    <Category>Manufacturing</Category>
+    <SortOrder>0</SortOrder>
+  </Template>
+  <Module>
+    <Name>Routings</Name>
+    <Description>How an item is made: its operations in order, with work centers, times and tooling.</Description>
+    <Icon>route</Icon>
+    <EntryName>Routing</EntryName>
+    <NumberFieldLabel>Routing Number</NumberFieldLabel>
+    <NumberPattern>RTG-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Lifecycle</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>Alpha</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>RTG</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+    <StepAfterChangeReviseId>1</StepAfterChangeReviseId>
+    <StepAfterChangeReleaseId>3</StepAfterChangeReleaseId>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Item</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>The item number this routing makes.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Plant / Line</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Lot Size</Label><FieldType>Integer</FieldType><IsRequired>false</IsRequired><MinValue>1</MinValue><HelperText>The quantity the run times are based on.</HelperText><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Operations</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="7"><Label>Op</Label><FieldType>Integer</FieldType><IsRequired>true</IsRequired><HelperText>10, 20, 30…</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="8"><Label>Work Center</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Work Center</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="9"><Label>Description</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>500</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="10"><Label>Setup</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><DecimalPlaces>1</DecimalPlaces><Unit>min</Unit><ShowSum>true</ShowSum><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="11"><Label>Run per Unit</Label><FieldType>Float</FieldType><IsRequired>false</IsRequired><MinValue>0</MinValue><DecimalPlaces>2</DecimalPlaces><Unit>min</Unit><ShowSum>true</ShowSum><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="12"><Label>Tooling</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>Fixtures, gauges or tools needed.</HelperText><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="13"><Label>Work Instruction</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><HelperText>Its number, e.g. WI-00001.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Makes" InverseName="Made by routing" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Work Instructions</Name>
+      <UrlName>work-instructions</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>work-instructions</RelationshipModuleTemplate>
+      <RelationshipType Name="Uses instruction" InverseName="Used in routing" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Document" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+      <FilesControl RequireCheckOut="False" EditableSteps="1" />
+    </Tab>
+    <Tab>
+      <Name>Changes</Name>
+      <UrlName>changes</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Changes</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>In Review</Name><X>220</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Released</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Obsolete</Name><X>520</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><WaypointsJson>[{"X":560,"Y":200}]</WaypointsJson><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+    <Actions>
+      <Action>
+        <FromStepId>2</FromStepId>
+        <ToStepId>3</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReleaseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+      <Action>
+        <FromStepId>3</FromStepId>
+        <ToStepId>1</ToStepId>
+        <TransitionName></TransitionName>
+        <Type>ReviseRevision</Type>
+        <SortOrder>0</SortOrder>
+        <IsEnabled>true</IsEnabled>
+        <ConfigJson>{}</ConfigJson>
+      </Action>
+    </Actions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Work Center</Name><Description>Where operations are done.</Description><Item>Cutting</Item><Item>Machining</Item><Item>Bending</Item><Item>Welding</Item><Item>Painting</Item><Item>Assembly</Item><Item>Test</Item><Item>Inspection</Item><Item>Packing</Item><Item>Outside process</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="bracket" step="Released">
+      <Value field="Title">Bracket, main frame</Value>
+      <Value field="Item">ITM-000003</Value>
+      <Value field="Plant / Line">Main plant, cell 2</Value>
+      <Value field="Lot Size">50</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Row region="Operations"><Value field="Op">10</Value><Value field="Work Center">Cutting</Value><Value field="Description">Laser cut blank</Value><Value field="Setup">15</Value><Value field="Run per Unit">0.8</Value></Row>
+      <Row region="Operations"><Value field="Op">20</Value><Value field="Work Center">Bending</Value><Value field="Description">Bend 90° twice</Value><Value field="Setup">20</Value><Value field="Run per Unit">1.2</Value><Value field="Tooling">Press brake die set 4</Value></Row>
+      <Row region="Operations"><Value field="Op">30</Value><Value field="Work Center">Assembly</Value><Value field="Description">Fit plate and bolts with thread locker</Value><Value field="Setup">5</Value><Value field="Run per Unit">3.5</Value><Value field="Tooling">Torque driver, 6 Nm</Value><Value field="Work Instruction">WI-00001</Value></Row>
+      <Row region="Operations"><Value field="Op">40</Value><Value field="Work Center">Inspection</Value><Value field="Description">Check torque marks and visual</Value><Value field="Run per Unit">0.5</Value></Row>
+      <Link type="Uses instruction" to="work-instructions:assembly" />
+    </Record>
+  </Examples>
+</FreePLMModule>

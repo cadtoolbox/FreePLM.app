@@ -1,0 +1,84 @@
+{
+  "id": "quality-management",
+  "title": "Quality management pack",
+  "description": "Customer complaints, returns, nonconformances, CAPA and audits, installed already connected: complaints raise returns, and complaints, nonconformances and audit findings escalate to CAPA, which shows where each came from.",
+  "icon": "shield-check",
+  "version": "1.0",
+  "category": "Quality",
+  "sortOrder": 3,
+  "templates": [
+    "complaints",
+    "returns",
+    "nonconformances",
+    "capa",
+    "audits"
+  ],
+  "approversLabel": "Quality approvers",
+  "summary": [
+    "complaints, nonconformances and audits escalate to CAPA on their CAPA tab, and each CAPA lists them under Sources; a return shows the complaint it was raised from.",
+    "Complaints, returns, nonconformances and CAPA link the Item Master items they concern, when your site has an Item Master."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "complaints",
+        "tab": "Returns",
+        "target": "returns"
+      },
+      {
+        "module": "complaints",
+        "tab": "CAPA",
+        "target": "capa"
+      },
+      {
+        "module": "complaints",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "returns",
+        "tab": "Complaint",
+        "target": "complaints"
+      },
+      {
+        "module": "returns",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "nonconformances",
+        "tab": "CAPA",
+        "target": "capa"
+      },
+      {
+        "module": "nonconformances",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "capa",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "audits",
+        "tab": "CAPA",
+        "target": "capa"
+      }
+    ],
+    "approvals": [
+      {
+        "change": "nonconformances",
+        "from": "Material Review",
+        "to": "Dispositioned",
+        "sendBack": "Open"
+      },
+      {
+        "change": "capa",
+        "from": "Effectiveness Check",
+        "to": "Closed",
+        "sendBack": "Implementation"
+      }
+    ]
+  }
+}

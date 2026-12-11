@@ -26,8 +26,8 @@
       "description": "Lists the affected items, gets approved, revises them, has the change owner review the finished work, and releases them together, with effectivity and disposition.",
       "category": "Change management",
       "icon": "git-pull-request-arrow",
-      "version": "2.5",
-      "minAppVersion": "00.000.090",
+      "version": "2.6",
+      "minAppVersion": "00.000.098",
       "sortOrder": 2
     },
     {
@@ -66,8 +66,248 @@
       "description": "Test plans: the scope, environment and dates of a round of testing, and the test cases it includes, approved before testing starts.",
       "category": "Requirements and verification",
       "icon": "clipboard-list",
+      "version": "1.1",
+      "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "complaints",
+      "title": "Customer Complaints",
+      "description": "Customer complaints from receipt to response: what happened, how serious it is, the investigation and what the customer was told.",
+      "category": "Quality",
+      "icon": "message-circle-warning",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "products",
+      "title": "Products",
+      "description": "Products and their configurations: the product line, lifecycle phase, launch date and manager, each variant with its options and top-level item, and the gate reviews.",
+      "category": "Product development",
+      "icon": "package-2",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "routings",
+      "title": "Routings",
+      "description": "Manufacturing routings with revisions: the operations in order, each with its work center, setup and run times, tooling and work instruction.",
+      "category": "Manufacturing",
+      "icon": "route",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "substances",
+      "title": "Substances",
+      "description": "Restricted and declarable substances with their CAS numbers, and which lists restrict them: RoHS, REACH SVHC, Proposition 65 and others.",
+      "category": "Compliance",
+      "icon": "flask-round",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "suppliers",
+      "title": "Suppliers",
+      "description": "Approved suppliers and distributors: contacts, certifications, rating and the next audit, with the manufacturers they carry.",
+      "category": "Sourcing",
+      "icon": "truck",
+      "version": "1.0",
+      "sortOrder": 0,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "manufacturers",
+      "title": "Manufacturers",
+      "description": "The manufacturers whose parts you use, with their approval status, and the manufacturer parts and suppliers for each.",
+      "category": "Sourcing",
+      "icon": "factory",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "material-declarations",
+      "title": "Material Declarations",
+      "description": "Supplier material declarations for RoHS and REACH: the declaration type and dates, the compliance status, exemptions, and the declared substances.",
+      "category": "Compliance",
+      "icon": "file-check",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "phase-gates",
+      "title": "Phase-Gate Reviews",
+      "description": "Stage-gate reviews: which gate, the deliverables and their status, the decision (go, conditional go, hold, recycle or kill) and its conditions.",
+      "category": "Product development",
+      "icon": "milestone",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "returns",
+      "title": "Returns (RMA)",
+      "description": "Return material authorizations: what the customer sends back and why, the inspection, and whether it's repaired, replaced, credited or scrapped.",
+      "category": "Quality",
+      "icon": "undo-2",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "work-instructions",
+      "title": "Work Instructions",
+      "description": "Step-by-step work instructions with revisions: each step with its instruction, what to check and cautions, plus the tools and safety equipment needed.",
+      "category": "Manufacturing",
+      "icon": "list-ordered",
+      "version": "1.0",
+      "sortOrder": 1,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "conflict-minerals",
+      "title": "Conflict Minerals (CMRT)",
+      "description": "Conflict minerals reporting templates from suppliers: which of tin, tantalum, tungsten and gold they use, the smelters, and whether those are RMAP conformant.",
+      "category": "Compliance",
+      "icon": "gem",
       "version": "1.0",
       "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "equipment",
+      "title": "Tooling and Equipment",
+      "description": "Tooling, fixtures, gauges and machines: where each is, its condition, and when it's next due for calibration or maintenance.",
+      "category": "Manufacturing",
+      "icon": "wrench",
+      "version": "1.0",
+      "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "manufacturer-parts",
+      "title": "Manufacturer Parts (AML)",
+      "description": "The approved manufacturer list: manufacturer part numbers, their lifecycle status, lead time and price, and the items each is approved for.",
+      "category": "Sourcing",
+      "icon": "cpu",
+      "version": "1.0",
+      "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "nonconformances",
+      "title": "Nonconformances (NCR)",
+      "description": "Nonconformance reports: what was found, where, how much is affected, containment, and the material review board's disposition.",
+      "category": "Quality",
+      "icon": "octagon-alert",
+      "version": "1.0",
+      "sortOrder": 2,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "calibrations",
+      "title": "Calibrations",
+      "description": "Calibration records: which instrument, when and by whom, the readings as found and as left, the result, and when it's next due.",
+      "category": "Manufacturing",
+      "icon": "gauge",
+      "version": "1.0",
+      "sortOrder": 3,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "capa",
+      "title": "Corrective and Preventive Actions (CAPA)",
+      "description": "CAPA from problem to proof: the problem, containment, root cause, the actions and who does them, and the check that they worked.",
+      "category": "Quality",
+      "icon": "shield-check",
+      "version": "1.0",
+      "sortOrder": 3,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates",
+      "description": "Certificates and declarations with their expiry dates: ISO certificates, product approvals, declarations of conformity and certificates of conformance.",
+      "category": "Compliance",
+      "icon": "award",
+      "version": "1.0",
+      "sortOrder": 3,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "ecn",
+      "title": "Change Notices (ECN)",
+      "description": "Engineering change notices: tell the people affected about a released change, its effectivity and what to do with stock, and record that each department has acknowledged it.",
+      "category": "Change management",
+      "icon": "megaphone",
+      "version": "1.0",
+      "sortOrder": 3,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "rfqs",
+      "title": "Requests for Quote",
+      "description": "Requests for quote: the items and quantities asked for, the suppliers asked, and each supplier's quote, through to the award.",
+      "category": "Sourcing",
+      "icon": "receipt",
+      "version": "1.0",
+      "sortOrder": 3,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "audits",
+      "title": "Audits",
+      "description": "Internal, supplier and certification audits: the plan, the team, the findings with their due dates, and the CAPA they lead to.",
+      "category": "Quality",
+      "icon": "clipboard-check",
+      "version": "1.0",
+      "sortOrder": 4,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "units",
+      "title": "Serialized Units (As-Built)",
+      "description": "Serial-numbered units as built: the item and revision, the build and ship dates, the customer, and the serial or lot of every part fitted.",
+      "category": "Manufacturing",
+      "icon": "barcode",
+      "version": "1.0",
+      "sortOrder": 4,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "first-article-inspections",
+      "title": "First Article Inspections (FAI)",
+      "description": "First article inspection reports: why one is needed, each characteristic with its nominal, tolerance and measured value, and the result.",
+      "category": "Quality",
+      "icon": "ruler",
+      "version": "1.0",
+      "sortOrder": 5,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "test-records",
+      "title": "Production Test Records",
+      "description": "Production and end-of-line test results for each unit: the test station and procedure, every measurement against its limits, and pass or fail.",
+      "category": "Manufacturing",
+      "icon": "activity",
+      "version": "1.0",
+      "sortOrder": 5,
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "fmea",
+      "title": "FMEA",
+      "description": "Design and process FMEA with revisions: each failure mode with its effect, cause and controls, rated for severity, occurrence and detection, and the actions taken.",
+      "category": "Quality",
+      "icon": "triangle-alert",
+      "version": "1.0",
+      "sortOrder": 6,
       "minAppVersion": "00.000.098"
     }
   ],
@@ -99,6 +339,99 @@
         "requirements",
         "test-cases",
         "test-plans"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "sourcing",
+      "title": "Sourcing pack",
+      "description": "Suppliers, manufacturers, the approved manufacturer list and requests for quote, installed already connected: suppliers list the manufacturers they carry, manufacturer parts are approved for Item Master items, and RFQs track the suppliers asked and their quotes.",
+      "category": "Sourcing",
+      "icon": "truck",
+      "version": "1.0",
+      "sortOrder": 2,
+      "templates": [
+        "suppliers",
+        "manufacturers",
+        "manufacturer-parts",
+        "rfqs"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "quality-management",
+      "title": "Quality management pack",
+      "description": "Customer complaints, returns, nonconformances, CAPA and audits, installed already connected: complaints raise returns, and complaints, nonconformances and audit findings escalate to CAPA, which shows where each came from.",
+      "category": "Quality",
+      "icon": "shield-check",
+      "version": "1.0",
+      "sortOrder": 3,
+      "templates": [
+        "complaints",
+        "returns",
+        "nonconformances",
+        "capa",
+        "audits"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance pack",
+      "description": "Substances, material declarations, conflict minerals reports and certificates, installed already connected: material declarations list the restricted substances they contain, and each substance shows the declarations it's in.",
+      "category": "Compliance",
+      "icon": "file-check",
+      "version": "1.0",
+      "sortOrder": 4,
+      "templates": [
+        "substances",
+        "material-declarations",
+        "conflict-minerals",
+        "certificates"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "manufacturing",
+      "title": "Manufacturing pack",
+      "description": "Routings, work instructions, tooling and equipment, and calibrations, installed already connected: routings list the work instructions they use, and each piece of equipment shows its calibration history.",
+      "category": "Manufacturing",
+      "icon": "factory",
+      "version": "1.0",
+      "sortOrder": 5,
+      "templates": [
+        "routings",
+        "work-instructions",
+        "equipment",
+        "calibrations"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "production-traceability",
+      "title": "Production traceability pack",
+      "description": "Serialized units with their as-built parts, and the production test records of each unit, installed already connected.",
+      "category": "Manufacturing",
+      "icon": "barcode",
+      "version": "1.0",
+      "sortOrder": 6,
+      "templates": [
+        "units",
+        "test-records"
+      ],
+      "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "product-development",
+      "title": "Product development pack",
+      "description": "Products with their variants, and phase-gate reviews, installed already connected: each gate review links the product it decides on, and each product lists its reviews.",
+      "category": "Product development",
+      "icon": "milestone",
+      "version": "1.0",
+      "sortOrder": 7,
+      "templates": [
+        "products",
+        "phase-gates"
       ],
       "minAppVersion": "00.000.098"
     }

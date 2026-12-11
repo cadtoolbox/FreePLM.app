@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Phase-gate reviews: decide whether a product moves on to its next phase. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Phase-Gate Reviews</Title>
+    <Description>Stage-gate reviews: which gate, the deliverables and their status, the decision (go, conditional go, hold, recycle or kill) and its conditions.</Description>
+    <Version>1.0</Version>
+    <Category>Product development</Category>
+    <SortOrder>1</SortOrder>
+  </Template>
+  <Module>
+    <Name>Gate Reviews</Name>
+    <Description>Phase-gate reviews: the deliverables, the decision and its conditions.</Description>
+    <Icon>milestone</Icon>
+    <EntryName>Gate Review</EntryName>
+    <NumberFieldLabel>Review Number</NumberFieldLabel>
+    <NumberPattern>GATE-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>GATE</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Gate</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Gate</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Review Date</Label><FieldType>Date</FieldType><IsRequired>true</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Chair</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Attendees</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Deliverables</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="7"><Label>Deliverable</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="8"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Users</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="9"><Label>Status</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Not started</DefaultValue><PicklistName>Deliverable Status</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="10"><Label>Notes</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>500</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Decision</Name>
+      <UrlName>decision</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="11"><Label>Decision</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Gate Decision</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="12"><Label>Conditions</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What must be done, and by when, for a conditional go.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="13"><Label>Next Gate</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="14"><Label>Minutes</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Product</Name>
+      <UrlName>product</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>products</RelationshipModuleTemplate>
+      <RelationshipType Name="Reviews" InverseName="Reviewed in" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Presentation" AllowedFileTypes=".pptx,.pdf" />
+        <Category Name="Minutes" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Planned</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Ready for Review</Name><X>240</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Decided</Name><X>560</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Closed</Name><X>860</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit Deliverables</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Record Decision</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Planning</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Gate</Name><Description>The gates of your product development process.</Description><Item>Gate 0: Idea</Item><Item>Gate 1: Concept</Item><Item>Gate 2: Feasibility</Item><Item>Gate 3: Development</Item><Item>Gate 4: Validation</Item><Item>Gate 5: Launch</Item><Item>Post-launch review</Item></Picklist>
+    <Picklist Source="Manual"><Name>Deliverable Status</Name><Description>How far a deliverable is.</Description><Item>Not started</Item><Item>In progress</Item><Item>Complete</Item><Item>Waived</Item></Picklist>
+    <Picklist Source="Manual"><Name>Gate Decision</Name><Description>The outcome of a gate review.</Description><Item>Go</Item><Item>Conditional go</Item><Item>Hold</Item><Item>Recycle</Item><Item>Kill</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="g4" step="Closed">
+      <Value field="Title">Bracket kit, validation gate</Value>
+      <Value field="Gate">Gate 4: Validation</Value>
+      <Value field="Review Date">{Today-95}</Value>
+      <Value field="Chair">{CurrentUser}</Value>
+      <Value field="Decision">Conditional go</Value>
+      <Value field="Conditions">Close the open supplier audit finding before the second production lot.</Value>
+      <Value field="Next Gate">{Today-82}</Value>
+      <Row region="Deliverables"><Value field="Deliverable">Design verification report</Value><Value field="Owner">{CurrentUser}</Value><Value field="Status">Complete</Value></Row>
+      <Row region="Deliverables"><Value field="Deliverable">First article inspection</Value><Value field="Status">Complete</Value></Row>
+      <Row region="Deliverables"><Value field="Deliverable">Supplier approval</Value><Value field="Status">In progress</Value><Value field="Notes">Conditional; audit follow-up open.</Value></Row>
+      <Link type="Reviews" to="products:kit" />
+    </Record>
+    <Record key="g2">
+      <Value field="Title">Vibration sensor, feasibility gate</Value>
+      <Value field="Gate">Gate 2: Feasibility</Value>
+      <Value field="Review Date">{Today+14}</Value>
+      <Value field="Chair">{CurrentUser}</Value>
+      <Row region="Deliverables"><Value field="Deliverable">Business case</Value><Value field="Status">In progress</Value></Row>
+      <Row region="Deliverables"><Value field="Deliverable">Concept design review</Value><Value field="Status">Not started</Value></Row>
+      <Link type="Reviews" to="products:sensor" />
+    </Record>
+  </Examples>
+</FreePLMModule>

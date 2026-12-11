@@ -1,0 +1,45 @@
+{
+  "id": "product-development",
+  "title": "Product development pack",
+  "description": "Products with their variants, and phase-gate reviews, installed already connected: each gate review links the product it decides on, and each product lists its reviews.",
+  "icon": "milestone",
+  "version": "1.0",
+  "category": "Product development",
+  "sortOrder": 7,
+  "templates": [
+    "products",
+    "phase-gates"
+  ],
+  "approversLabel": "Gate board",
+  "summary": [
+    "a gate review links the product it decides on, and each product's Gate Reviews tab lists them.",
+    "Products link the Item Master items they're built from, when your site has an Item Master."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "products",
+        "tab": "Gate Reviews",
+        "target": "phase-gates"
+      },
+      {
+        "module": "products",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "phase-gates",
+        "tab": "Product",
+        "target": "products"
+      }
+    ],
+    "approvals": [
+      {
+        "change": "phase-gates",
+        "from": "Ready for Review",
+        "to": "Decided",
+        "sendBack": "Planned"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "compliance",
+  "title": "Compliance pack",
+  "description": "Substances, material declarations, conflict minerals reports and certificates, installed already connected: material declarations list the restricted substances they contain, and each substance shows the declarations it's in.",
+  "icon": "file-check",
+  "version": "1.0",
+  "category": "Compliance",
+  "sortOrder": 4,
+  "templates": [
+    "substances",
+    "material-declarations",
+    "conflict-minerals",
+    "certificates"
+  ],
+  "summary": [
+    "a material declaration's Listed Substances tab links the substances it declares, and each substance shows the declarations it's in.",
+    "Declarations, conflict minerals reports and certificates link the Item Master items they cover, when your site has an Item Master."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "substances",
+        "tab": "Declarations",
+        "target": "material-declarations"
+      },
+      {
+        "module": "material-declarations",
+        "tab": "Listed Substances",
+        "target": "substances"
+      },
+      {
+        "module": "material-declarations",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "conflict-minerals",
+        "tab": "Items",
+        "target": "item-master"
+      },
+      {
+        "module": "certificates",
+        "tab": "Applies To",
+        "target": "item-master"
+      }
+    ]
+  }
+}

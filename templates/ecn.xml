@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): Change notices (ECN): announce a released change and collect acknowledgements. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Change Notices (ECN)</Title>
+    <Description>Engineering change notices: tell the people affected about a released change, its effectivity and what to do with stock, and record that each department has acknowledged it.</Description>
+    <Version>1.0</Version>
+    <Category>Change management</Category>
+    <SortOrder>3</SortOrder>
+  </Template>
+  <Module>
+    <Name>Engineering Change Notices</Name>
+    <Description>Tells the people affected about a released change and records that each department has acknowledged it.</Description>
+    <Icon>megaphone</Icon>
+    <EntryName>Change Notice</EntryName>
+    <NumberFieldLabel>Notice Number</NumberFieldLabel>
+    <NumberPattern>ECN-{Sequence}</NumberPattern>
+    <SequenceFormat>000000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>ECN</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Change Summary</Label><FieldType>Paragraph</FieldType><IsRequired>true</IsRequired><HelperText>What changed and why, for people who weren't involved.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Effectivity</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Effectivity</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Effective Date</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Stock Disposition</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Stock Disposition</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Departments</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><HelperText>Who needs to act on the change.</HelperText><PicklistName>Departments</PicklistName><AllowMultiple>true</AllowMultiple><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Issued By</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Acknowledgements</Name>
+      <UrlName>acknowledgements</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="8"><Label>Acknowledgements</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><HelperText>One row per department, once it has read the notice and acted.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="9"><Label>Department</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>Departments</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="10"><Label>Acknowledged By</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Users</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="11"><Label>Date</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="12"><Label>Comment</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>500</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Change Orders</Name>
+      <UrlName>change-orders</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>change-order</RelationshipModuleTemplate>
+      <RelationshipType Name="Announces" InverseName="Announced by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Notifies change to" InverseName="Change notices" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Notice" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.pptx,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Issued</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Acknowledged</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Closed</Name><X>820</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Issue</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>All Acknowledged</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>Effectivity</Name><Description>When a change takes effect.</Description><Item>Immediately</Item><Item>Next production lot</Item><Item>From a date</Item><Item>From a serial number</Item><Item>When stock is used up</Item></Picklist>
+    <Picklist Source="Manual"><Name>Stock Disposition</Name><Description></Description><Item>Use as is</Item><Item>Rework</Item><Item>Scrap</Item><Item>Return to supplier</Item><Item>Not applicable</Item></Picklist>
+    <Picklist Source="Manual"><Name>Departments</Name><Description></Description><Item>Engineering</Item><Item>Manufacturing</Item><Item>Purchasing</Item><Item>Quality</Item><Item>Service</Item><Item>Sales</Item><Item>Regulatory</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="bolts" step="Issued">
+      <Value field="Title">Pre-coated bolts on the main frame bracket</Value>
+      <Value field="Change Summary">The bracket's bolts are now pre-coated with thread locker, so no compound is applied at assembly.</Value>
+      <Value field="Effectivity">Next production lot</Value>
+      <Value field="Stock Disposition">Use as is</Value>
+      <Value field="Departments">Manufacturing|Purchasing|Service</Value>
+      <Value field="Issued By">{CurrentUser}</Value>
+      <Row region="Acknowledgements"><Value field="Department">Manufacturing</Value><Value field="Acknowledged By">{CurrentUser}</Value><Value field="Date">{Today-1}</Value><Value field="Comment">Work instruction updated.</Value></Row>
+      <Row region="Acknowledgements"><Value field="Department">Purchasing</Value></Row>
+    </Record>
+  </Examples>
+</FreePLMModule>

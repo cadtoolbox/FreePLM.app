@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): First article inspections (FAI): show the first parts from a new or changed process meet every requirement. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>First Article Inspections (FAI)</Title>
+    <Description>First article inspection reports: why one is needed, each characteristic with its nominal, tolerance and measured value, and the result.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>5</SortOrder>
+  </Template>
+  <Module>
+    <Name>First Article Inspections</Name>
+    <Description>First article inspection reports: each characteristic measured, and whether the part is accepted.</Description>
+    <Icon>ruler</Icon>
+    <EntryName>First Article Inspection</EntryName>
+    <NumberFieldLabel>FAI Number</NumberFieldLabel>
+    <NumberPattern>FAI-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>FAI</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Part Number</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>100</MaxLength><CaseFormatting>Uppercase</CaseFormatting><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Part Revision</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>20</MaxLength><CaseFormatting>Uppercase</CaseFormatting><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Part Name</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Drawing Number</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Supplier</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>200</MaxLength><HelperText>When the part is made by a supplier.</HelperText><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Purchase Order</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Serial / Lot</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Reason</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><PicklistName>FAI Reason</PicklistName><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="9"><Label>Scope</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Full</DefaultValue><HelperText>Partial: only the characteristics a change affects.</HelperText><PicklistName>FAI Scope</PicklistName><DisplayAsRadio>true</DisplayAsRadio><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Inspector</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>9</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Inspected</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>10</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Characteristics</Name>
+      <UrlName>characteristics</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="12"><Label>Characteristics</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><HelperText>One row per requirement on the drawing or specification (balloon number).</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="13"><Label>No.</Label><FieldType>Integer</FieldType><IsRequired>true</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Requirement</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>500</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>Nominal</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>Tolerance</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="17"><Label>Measured</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>50</MaxLength><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="18"><Label>Result</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Pass Fail</PicklistName><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Result</Name>
+      <UrlName>result</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="19"><Label>Result</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>FAI Result</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="20"><Label>Material and Process Certificates</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>The material certificates and special-process certificates checked.</HelperText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="21"><Label>Comments</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Concerns" InverseName="Concerned by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Report" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Drawing" AllowedFileTypes=".pdf,.dwg,.dxf" />
+        <Category Name="Certificate" AllowedFileTypes=".pdf" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Planned</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Inspecting</Name><X>220</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Review</Name><X>580</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Accepted</Name><X>880</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Rejected</Name><X>580</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Start Inspection</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Accept</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>2</ToStepId><Name>Return to Inspection</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>5</ToStepId><Name>Reject</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>FAI Reason</Name><Description>Why a first article inspection is done.</Description><Item>New part</Item><Item>Design change</Item><Item>Process change</Item><Item>New supplier or location</Item><Item>Production break over two years</Item><Item>Customer request</Item></Picklist>
+    <Picklist Source="Manual"><Name>FAI Scope</Name><Description>Full or partial.</Description><Item>Full</Item><Item>Partial</Item></Picklist>
+    <Picklist Source="Manual"><Name>FAI Result</Name><Description>The outcome of a first article inspection.</Description><Item>Accepted</Item><Item>Accepted with deviation</Item><Item>Rejected</Item></Picklist>
+    <Picklist Source="Manual"><Name>Pass Fail</Name><Description>Pass or fail.</Description><Item>Pass</Item><Item>Fail</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="plate" step="Accepted">
+      <Value field="Part Number">ITM-000002</Value>
+      <Value field="Part Revision">A</Value>
+      <Value field="Part Name">Plate, base</Value>
+      <Value field="Drawing Number">ITM-000002</Value>
+      <Value field="Supplier">Precision Sheet Metal Co.</Value>
+      <Value field="Purchase Order">PO 7781</Value>
+      <Value field="Reason">New supplier or location</Value>
+      <Value field="Scope">Full</Value>
+      <Value field="Inspector">{CurrentUser}</Value>
+      <Value field="Inspected">{Today-3}</Value>
+      <Value field="Result">Accepted</Value>
+      <Row region="Characteristics"><Value field="No.">1</Value><Value field="Requirement">Length</Value><Value field="Nominal">120.0</Value><Value field="Tolerance">±0.2</Value><Value field="Measured">120.1</Value><Value field="Result">Pass</Value></Row>
+      <Row region="Characteristics"><Value field="No.">2</Value><Value field="Requirement">Width</Value><Value field="Nominal">80.0</Value><Value field="Tolerance">±0.2</Value><Value field="Measured">79.9</Value><Value field="Result">Pass</Value></Row>
+      <Row region="Characteristics"><Value field="No.">3</Value><Value field="Requirement">Hole diameter (4x)</Value><Value field="Nominal">5.5</Value><Value field="Tolerance">+0.1/0</Value><Value field="Measured">5.55</Value><Value field="Result">Pass</Value></Row>
+    </Record>
+  </Examples>
+</FreePLMModule>

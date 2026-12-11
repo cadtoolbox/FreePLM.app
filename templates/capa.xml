@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- FreePLM module template (issue #129): CAPA: find the root cause of a problem, fix it, and check the fix worked. -->
+<FreePLMModule version="2">
+  <Template>
+    <Title>Corrective and Preventive Actions (CAPA)</Title>
+    <Description>CAPA from problem to proof: the problem, containment, root cause, the actions and who does them, and the check that they worked.</Description>
+    <Version>1.0</Version>
+    <Category>Quality</Category>
+    <SortOrder>3</SortOrder>
+  </Template>
+  <Module>
+    <Name>CAPA</Name>
+    <Description>Corrective and preventive actions: root cause, actions and the check that they worked.</Description>
+    <Icon>shield-check</Icon>
+    <EntryName>CAPA</EntryName>
+    <NumberFieldLabel>CAPA Number</NumberFieldLabel>
+    <NumberPattern>CAPA-{Sequence}</NumberPattern>
+    <SequenceFormat>00000</SequenceFormat>
+    <StartSequence>1</StartSequence>
+    <ResetSequenceOnYear>false</ResetSequenceOnYear>
+    <WorkflowType>Workflow</WorkflowType>
+    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
+    <RevisionScheme>None</RevisionScheme>
+    <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
+    <Abbreviation>CAPA</Abbreviation>
+    <ChangeRole>None</ChangeRole>
+  </Module>
+  <Tabs>
+    <Tab>
+      <Name>Details</Name>
+      <UrlName>details</UrlName>
+      <IsDefault>true</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>0</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="1"><Label>Title</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="2"><Label>Action Type</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>Corrective</DefaultValue><PicklistName>CAPA Type</PicklistName><DisplayAsRadio>true</DisplayAsRadio><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="3"><Label>Source</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>CAPA Source</PicklistName><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="4"><Label>Priority</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Medium</DefaultValue><PicklistName>Quality Severity</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="5"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>true</IsRequired><DefaultValue>{CurrentUser}</DefaultValue><PicklistName>Users</PicklistName><SortOrder>4</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="6"><Label>Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="7"><Label>Problem</Label><FieldType>Paragraph</FieldType><IsRequired>true</IsRequired><HelperText>What's wrong, where and how often: the facts, not the cause.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="8"><Label>Containment</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>What was done straight away to protect the customer.</HelperText><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Root Cause</Name>
+      <UrlName>root-cause</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>1</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="9"><Label>Method</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Root Cause Method</PicklistName><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Root Cause</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="11"><Label>Other Products Affected</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>Where else could the same cause show up?</HelperText><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Actions</Name>
+      <UrlName>actions</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>2</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="12"><Label>Actions</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
+            <Fields>
+              <Field id="13"><Label>Action</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>500</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="14"><Label>Owner</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><PicklistName>Users</PicklistName><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="15"><Label>Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="16"><Label>Done</Label><FieldType>Checkbox</FieldType><IsRequired>false</IsRequired><ShowCount>true</ShowCount><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+            </Fields>
+          </Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Effectiveness</Name>
+      <UrlName>effectiveness</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>FormFieldEntry</TabType>
+      <SortOrder>3</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields>
+          <Field id="17"><Label>Check Planned</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><HelperText>How you'll show the actions worked, e.g. no repeat in the next 10 lots.</HelperText><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="18"><Label>Check Due</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="19"><Label>Result</Label><FieldType>Paragraph</FieldType><IsRequired>false</IsRequired><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="20"><Label>Effective</Label><FieldType>Picklist</FieldType><IsRequired>false</IsRequired><DefaultValue>Pending</DefaultValue><PicklistName>Yes No Pending</PicklistName><SortOrder>3</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+      </Fields>
+    </Tab>
+    <Tab>
+      <Name>Sources</Name>
+      <UrlName>sources</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>4</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipType Name="Escalated to" InverseName="Escalated from" Reverse="true" />
+    </Tab>
+    <Tab>
+      <Name>Items</Name>
+      <UrlName>items</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Relationships</TabType>
+      <SortOrder>5</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <RelationshipModuleTemplate>item-master</RelationshipModuleTemplate>
+      <RelationshipType Name="Concerns" InverseName="Concerned by" Reverse="false" />
+    </Tab>
+    <Tab>
+      <Name>Files</Name>
+      <UrlName>files</UrlName>
+      <IsDefault>false</IsDefault>
+      <TabType>Files</TabType>
+      <SortOrder>6</SortOrder>
+      <EveryoneCanView>true</EveryoneCanView>
+      <EveryoneCanCreate>true</EveryoneCanCreate>
+      <EveryoneCanEdit>true</EveryoneCanEdit>
+      <EveryoneCanManage>true</EveryoneCanManage>
+      <RecordOwnerCanEdit>false</RecordOwnerCanEdit>
+      <Fields />
+      <FileCategories>
+        <Category Name="Evidence" AllowedFileTypes="" />
+        <Category Name="Report" AllowedFileTypes=".pdf,.docx,.doc,.xlsx,.xls,.txt,.md" />
+        <Category Name="Other" AllowedFileTypes="" />
+      </FileCategories>
+    </Tab>
+  </Tabs>
+  <Workflow>
+    <Steps>
+      <Step id="1"><Name>Open</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="2"><Name>Investigation</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="3"><Name>Implementation</Name><X>520</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="4"><Name>Effectiveness Check</Name><X>880</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="5"><Name>Closed</Name><X>1180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="6"><Name>Cancelled</Name><X>180</X><Y>360</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+    </Steps>
+    <Transitions>
+      <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Investigate</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Implement Actions</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Check Effectiveness</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>5</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>3</ToStepId><Name>Not Effective</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>6</ToStepId><Name>Cancel</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+    </Transitions>
+  </Workflow>
+  <Picklists>
+    <Picklist Source="Manual"><Name>CAPA Type</Name><Description>Corrective or preventive.</Description><Item>Corrective</Item><Item>Preventive</Item></Picklist>
+    <Picklist Source="Manual"><Name>CAPA Source</Name><Description>Where a CAPA came from.</Description><Item>Complaint</Item><Item>Nonconformance</Item><Item>Audit</Item><Item>Risk analysis</Item><Item>Management review</Item><Item>Other</Item></Picklist>
+    <Picklist Source="Manual"><Name>Root Cause Method</Name><Description>How a root cause was found.</Description><Item>5 Whys</Item><Item>Fishbone</Item><Item>8D</Item><Item>Fault tree</Item><Item>Other</Item></Picklist>
+    <Picklist Source="Manual"><Name>Quality Severity</Name><Description>How serious a quality issue is.</Description><Item>Low</Item><Item>Medium</Item><Item>High</Item><Item>Critical</Item></Picklist>
+    <Picklist Source="Manual"><Name>Yes No Pending</Name><Description>Yes, No or not known yet.</Description><Item>Yes</Item><Item>No</Item><Item>Pending</Item></Picklist>
+    <Picklist Source="Users"><Name>Users</Name><Description>Every active user.</Description></Picklist>
+  </Picklists>
+  <!-- Example records, added only when "Add example records" is ticked. -->
+  <Examples>
+    <Record key="threadlock" step="Implementation">
+      <Value field="Title">Thread-locking compound missed on bracket bolts</Value>
+      <Value field="Action Type">Corrective</Value>
+      <Value field="Source">Complaint</Value>
+      <Value field="Priority">High</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Due">{Today+25}</Value>
+      <Value field="Problem">Bolts on the main frame bracket loosen in service; returned units have no thread-locking compound.</Value>
+      <Value field="Containment">All brackets in stock reworked; customers with lot 2411 contacted.</Value>
+      <Value field="Method">5 Whys</Value>
+      <Value field="Root Cause">The work instruction doesn't say to apply the compound, and nothing checks it.</Value>
+      <Row region="Actions"><Value field="Action">Add the compound and torque to the work instruction</Value><Value field="Owner">{CurrentUser}</Value><Value field="Due">{Today+5}</Value><Value field="Done">True</Value></Row>
+      <Row region="Actions"><Value field="Action">Switch to pre-coated bolts</Value><Value field="Owner">{CurrentUser}</Value><Value field="Due">{Today+20}</Value><Value field="Done">False</Value></Row>
+    </Record>
+    <Record key="deburr" step="Investigation">
+      <Value field="Title">Burrs on supplied plates</Value>
+      <Value field="Action Type">Corrective</Value>
+      <Value field="Source">Nonconformance</Value>
+      <Value field="Priority">Medium</Value>
+      <Value field="Owner">{CurrentUser}</Value>
+      <Value field="Problem">A lot of base plates arrived with sharp burrs.</Value>
+    </Record>
+  </Examples>
+</FreePLMModule>

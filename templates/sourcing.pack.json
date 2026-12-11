@@ -1,0 +1,67 @@
+{
+  "id": "sourcing",
+  "title": "Sourcing pack",
+  "description": "Suppliers, manufacturers, the approved manufacturer list and requests for quote, installed already connected: suppliers list the manufacturers they carry, manufacturer parts are approved for Item Master items, and RFQs track the suppliers asked and their quotes.",
+  "icon": "truck",
+  "version": "1.0",
+  "category": "Sourcing",
+  "sortOrder": 2,
+  "templates": [
+    "suppliers",
+    "manufacturers",
+    "manufacturer-parts",
+    "rfqs"
+  ],
+  "approversLabel": "Supplier approvers",
+  "summary": [
+    "a supplier's Manufacturers tab lists the manufacturers it carries, and each manufacturer shows its suppliers and its parts.",
+    "Manufacturer parts are approved for Item Master items when your site has one, and RFQs link the suppliers asked and the items quoted."
+  ],
+  "connections": {
+    "relationshipTabs": [
+      {
+        "module": "suppliers",
+        "tab": "Manufacturers",
+        "target": "manufacturers"
+      },
+      {
+        "module": "manufacturers",
+        "tab": "Parts",
+        "target": "manufacturer-parts"
+      },
+      {
+        "module": "manufacturers",
+        "tab": "Suppliers",
+        "target": "suppliers"
+      },
+      {
+        "module": "manufacturer-parts",
+        "tab": "Manufacturer",
+        "target": "manufacturers"
+      },
+      {
+        "module": "manufacturer-parts",
+        "tab": "Approved For",
+        "target": "item-master"
+      },
+      {
+        "module": "rfqs",
+        "tab": "Suppliers",
+        "target": "suppliers"
+      },
+      {
+        "module": "rfqs",
+        "tab": "Items",
+        "target": "item-master"
+      }
+    ],
+    "approvals": [
+      {
+        "change": "suppliers",
+        "from": "Under Evaluation",
+        "to": "Approved",
+        "sendBack": "Prospective"
+      }
+    ]
+  }
+}
