@@ -4,7 +4,7 @@
   <Template>
     <Title>Returns (RMA)</Title>
     <Description>Return material authorizations: what the customer sends back and why, the inspection, and whether it's repaired, replaced, credited or scrapped.</Description>
-    <Version>1.0</Version>
+    <Version>1.2</Version>
     <Category>Quality</Category>
     <SortOrder>1</SortOrder>
   </Template>
@@ -46,11 +46,13 @@
           <Field id="6"><Label>Returned Items</Label><FieldType>RepeatingRegion</FieldType><IsRequired>false</IsRequired><SortOrder>5</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit>
             <Fields>
               <Field id="7"><Label>Item</Label><FieldType>Text</FieldType><IsRequired>true</IsRequired><MaxLength>200</MaxLength><SortOrder>0</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
-              <Field id="8"><Label>Serial / Lot</Label><FieldType>Text</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+              <Field id="8"><Label>Serial / Lot</Label><FieldType>Barcode</FieldType><IsRequired>false</IsRequired><MaxLength>100</MaxLength><BarcodeSymbology>Code128</BarcodeSymbology><BarcodeShowText>true</BarcodeShowText><SortOrder>1</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
               <Field id="9"><Label>Quantity</Label><FieldType>Integer</FieldType><IsRequired>true</IsRequired><MinValue>1</MinValue><ShowSum>true</ShowSum><SortOrder>2</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
             </Fields>
           </Field>
-          <Field id="10"><Label>Received</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="16"><Label>Return Tracking</Label><FieldType>TrackingNumber</FieldType><TrackingDeliveredFieldId>10</TrackingDeliveredFieldId><IsRequired>false</IsRequired><HelperText>The carrier and tracking number of the customer's return shipment.</HelperText><SortOrder>6</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="10"><Label>Received</Label><FieldType>Date</FieldType><IsRequired>false</IsRequired><SortOrder>7</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
+          <Field id="17"><Label>RMA Barcode</Label><FieldType>Barcode</FieldType><IsRequired>false</IsRequired><HelperText>The RMA number as a barcode, for the return label and receiving.</HelperText><BarcodeSymbology>Code128</BarcodeSymbology><BarcodeShowText>true</BarcodeShowText><BarcodeSize>Small</BarcodeSize><BarcodeFillFrom>RecordNumber</BarcodeFillFrom><SortOrder>8</SortOrder><EveryoneCanView>true</EveryoneCanView><EveryoneCanCreate>true</EveryoneCanCreate><EveryoneCanEdit>true</EveryoneCanEdit></Field>
       </Fields>
     </Tab>
     <Tab>

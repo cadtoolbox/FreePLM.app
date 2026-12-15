@@ -156,9 +156,9 @@
       "description": "Return material authorizations: what the customer sends back and why, the inspection, and whether it's repaired, replaced, credited or scrapped.",
       "category": "Quality",
       "icon": "undo-2",
-      "version": "1.0",
+      "version": "1.2",
       "sortOrder": 1,
-      "minAppVersion": "00.000.098"
+      "minAppVersion": "00.000.101"
     },
     {
       "id": "work-instructions",
@@ -186,9 +186,9 @@
       "description": "Tooling, fixtures, gauges and machines: where each is, its condition, and when it's next due for calibration or maintenance.",
       "category": "Manufacturing",
       "icon": "wrench",
-      "version": "1.0",
+      "version": "1.1",
       "sortOrder": 2,
-      "minAppVersion": "00.000.098"
+      "minAppVersion": "00.000.101"
     },
     {
       "id": "manufacturer-parts",
@@ -276,9 +276,9 @@
       "description": "Serial-numbered units as built: the item and revision, the build and ship dates, the customer, and the serial or lot of every part fitted.",
       "category": "Manufacturing",
       "icon": "barcode",
-      "version": "1.0",
+      "version": "1.2",
       "sortOrder": 4,
-      "minAppVersion": "00.000.098"
+      "minAppVersion": "00.000.101"
     },
     {
       "id": "first-article-inspections",
@@ -309,6 +309,16 @@
       "version": "1.0",
       "sortOrder": 6,
       "minAppVersion": "00.000.098"
+    },
+    {
+      "id": "purchase-orders",
+      "title": "Purchase Orders",
+      "description": "Purchase orders: the supplier, the items and prices ordered, each shipment's carrier and tracking number, and what was received.",
+      "category": "Sourcing",
+      "icon": "shopping-cart",
+      "version": "1.0",
+      "sortOrder": 4,
+      "minAppVersion": "00.000.101"
     }
   ],
   "packs": [
@@ -345,18 +355,19 @@
     {
       "id": "sourcing",
       "title": "Sourcing pack",
-      "description": "Suppliers, manufacturers, the approved manufacturer list and requests for quote, installed already connected: suppliers list the manufacturers they carry, manufacturer parts are approved for Item Master items, and RFQs track the suppliers asked and their quotes.",
+      "description": "Suppliers, manufacturers, the approved manufacturer list, requests for quote and purchase orders, installed already connected: suppliers list the manufacturers they carry, manufacturer parts are approved for Item Master items, RFQs track the suppliers asked and their quotes, and purchase orders track what was ordered, its shipments and what arrived.",
       "category": "Sourcing",
       "icon": "truck",
-      "version": "1.0",
+      "version": "1.1",
       "sortOrder": 2,
       "templates": [
         "suppliers",
         "manufacturers",
         "manufacturer-parts",
-        "rfqs"
+        "rfqs",
+        "purchase-orders"
       ],
-      "minAppVersion": "00.000.098"
+      "minAppVersion": "00.000.101"
     },
     {
       "id": "quality-management",
