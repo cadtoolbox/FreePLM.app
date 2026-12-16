@@ -99,9 +99,9 @@
   </Tabs>
   <Workflow>
     <Phases>
-      <Phase id="1"><Name>Design</Name></Phase>
-      <Phase id="2"><Name>Production</Name></Phase>
-      <Phase id="3"><Name>End of Life</Name></Phase>
+      <Phase id="1"><Name>Design</Name><Entry>1</Entry></Phase>
+      <Phase id="2"><Name>Production</Name><Entry>3</Entry></Phase>
+      <Phase id="3"><Name>End of Life</Name><Entry>4</Entry></Phase>
     </Phases>
     <Steps>
       <Step id="1"><Name>In Work</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><Phase>1</Phase></Step>
@@ -112,9 +112,9 @@
     <Transitions>
       <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Work</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
-      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
-      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>bottom-1</FromAnchorId><ToAnchorId>right-2</ToAnchorId><CommentMode>1</CommentMode></Transition>
-      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>bottom-2</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Release</Name><FromAnchorId>right</FromAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>1</ToStepId><Name>Revise</Name><FromAnchorId>right</FromAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Make Obsolete</Name><FromAnchorId>right-2</FromAnchorId><CommentMode>2</CommentMode></Transition>
     </Transitions>
     <Actions>
       <Action>

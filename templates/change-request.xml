@@ -144,21 +144,21 @@
   </Tabs>
   <Workflow>
     <Phases>
-      <Phase id="1"><Name>Request</Name></Phase>
-      <Phase id="2"><Name>Decision</Name></Phase>
+      <Phase id="1"><Name>Request</Name><Entry>1</Entry></Phase>
+      <Phase id="2"><Name>Decision</Name><Entry>3</Entry></Phase>
     </Phases>
     <Steps>
       <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><Phase>1</Phase></Step>
       <Step id="2"><Name>Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><Phase>1</Phase></Step>
       <Step id="3"><Name>Approved</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
-      <Step id="4"><Name>Rejected</Name><X>180</X><Y>280</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
-      <Step id="5"><Name>Closed</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
+      <Step id="4"><Name>Rejected</Name><X>180</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><Phase>1</Phase></Step>
+      <Step id="5"><Name>Closed</Name><X>120</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
     </Steps>
     <Transitions>
       <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
-      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
-      <Transition><FromStepId>2</FromStepId><ToStepId>4</ToStepId><Name>Reject</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>2</FromStepId><ToStepId>4</ToStepId><Name>Reject</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>3</FromStepId><ToStepId>5</ToStepId><Name>Close</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
     </Transitions>
     <Actions>
