@@ -4,7 +4,7 @@
   <Template>
     <Title>Change order (ECO)</Title>
     <Description>Lists the affected items, gets approved, revises them, has the change owner review the finished work, and releases them together, with effectivity and disposition.</Description>
-    <Version>2.6</Version>
+    <Version>2.7</Version>
     <Category>Change management</Category>
     <SortOrder>2</SortOrder>
   </Template>
@@ -19,7 +19,6 @@
     <StartSequence>1</StartSequence>
     <ResetSequenceOnYear>false</ResetSequenceOnYear>
     <WorkflowType>Workflow</WorkflowType>
-    <WorkflowLifecycleStepName>Default</WorkflowLifecycleStepName>
     <RevisionScheme>None</RevisionScheme>
     <AllowUnreleasedSelection>true</AllowUnreleasedSelection>
     <Abbreviation>ECO</Abbreviation>
@@ -142,26 +141,30 @@
     </Tab>
   </Tabs>
   <Workflow>
+    <Phases>
+      <Phase id="1"><Name>Approval</Name><Entry>1</Entry></Phase>
+      <Phase id="2"><Name>Implementation</Name><Entry>4</Entry></Phase>
+    </Phases>
     <Steps>
-      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="2"><Name>Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="3"><Name>Approved</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="4"><Name>In Work</Name><X>740</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="8"><Name>Implementation Review</Name><X>740</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="5"><Name>Implemented</Name><X>1020</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="6"><Name>Closed</Name><X>1020</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>6</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
-      <Step id="7"><Name>Cancelled</Name><X>180</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>7</SortOrder><IsDefault>false</IsDefault><IsLifecycleStep>false</IsLifecycleStep></Step>
+      <Step id="1"><Name>Draft</Name><X>0</X><Y>0</Y><Width>40</Width><Height>520</Height><SortOrder>0</SortOrder><IsDefault>true</IsDefault><Phase>1</Phase></Step>
+      <Step id="2"><Name>Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>1</SortOrder><IsDefault>false</IsDefault><Phase>1</Phase></Step>
+      <Step id="3"><Name>Approved</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>2</SortOrder><IsDefault>false</IsDefault><Phase>1</Phase></Step>
+      <Step id="4"><Name>In Work</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>3</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
+      <Step id="8"><Name>Implementation Review</Name><X>180</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>4</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
+      <Step id="5"><Name>Implemented</Name><X>460</X><Y>40</Y><Width>160</Width><Height>80</Height><SortOrder>5</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
+      <Step id="6"><Name>Closed</Name><X>460</X><Y>240</Y><Width>160</Width><Height>80</Height><SortOrder>6</SortOrder><IsDefault>false</IsDefault><Phase>2</Phase></Step>
+      <Step id="7"><Name>Cancelled</Name><X>180</X><Y>300</Y><Width>160</Width><Height>80</Height><SortOrder>7</SortOrder><IsDefault>false</IsDefault><Phase>1</Phase></Step>
     </Steps>
     <Transitions>
       <Transition><FromStepId>1</FromStepId><ToStepId>2</ToStepId><Name>Submit for Review</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>1</ToStepId><Name>Return to Draft</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>3</ToStepId><Name>Approve</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>2</FromStepId><ToStepId>7</ToStepId><Name>Cancel</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>2</CommentMode></Transition>
-      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Start Work</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>0</CommentMode></Transition>
-      <Transition><FromStepId>4</FromStepId><ToStepId>8</ToStepId><Name>Finish Work</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>1</CommentMode></Transition>
-      <Transition><FromStepId>8</FromStepId><ToStepId>4</ToStepId><Name>Return to Work</Name><FromAnchorId>top</FromAnchorId><ToAnchorId>bottom</ToAnchorId><CommentMode>2</CommentMode></Transition>
+      <Transition><FromStepId>3</FromStepId><ToStepId>4</ToStepId><Name>Start Work</Name><FromAnchorId>right</FromAnchorId><CommentMode>0</CommentMode></Transition>
+      <Transition><FromStepId>4</FromStepId><ToStepId>8</ToStepId><Name>Finish Work</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>8</FromStepId><ToStepId>4</ToStepId><Name>Return to Work</Name><FromAnchorId>left</FromAnchorId><ToAnchorId>right</ToAnchorId><CommentMode>2</CommentMode></Transition>
       <Transition><FromStepId>8</FromStepId><ToStepId>5</ToStepId><Name>Implement</Name><FromAnchorId>right</FromAnchorId><ToAnchorId>left</ToAnchorId><CommentMode>1</CommentMode></Transition>
-      <Transition><FromStepId>5</FromStepId><ToStepId>6</ToStepId><Name>Close</Name><FromAnchorId>top</FromAnchorId><ToAnchorId>bottom</ToAnchorId><CommentMode>1</CommentMode></Transition>
+      <Transition><FromStepId>5</FromStepId><ToStepId>6</ToStepId><Name>Close</Name><FromAnchorId>bottom</FromAnchorId><ToAnchorId>top</ToAnchorId><CommentMode>1</CommentMode></Transition>
     </Transitions>
     <Actions>
       <Action>
