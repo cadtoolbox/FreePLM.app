@@ -6,17 +6,19 @@ FreePLM keeps your parts, BOMs, documents, change orders, tasks and projects in 
 
 🌐 **Website:** [freeplm.app](https://freeplm.app) · 🆕 [What's new](https://freeplm.app/whats-new) · 𝕏 [@FreePLMdotApp](https://x.com/FreePLMdotApp)
 
-> **In development: first release coming soon.** This repository is where FreePLM's releases, installers and module templates are published. Downloads will appear here with the first public release.
+**[Try the demo](#try-the-demo)** · **[Download and install](#download-and-install)** · **[Releases](../../releases)**
+
+This repository is where FreePLM's releases, installers and module templates are published.
 
 ---
 
-## Try the preview
+## Try the demo
 
-**[Try the preview at freeplm.app/demo](https://freeplm.app/demo)** in your browser, with nothing to install.
+**[demo.freeplm.app](https://demo.freeplm.app)** runs the newest release in your browser, with sample content and nothing to install.
 
-- It runs the newest **development build** of FreePLM, with sample content. Things change often and may not always work.
-- Enter your email address and you get a link that opens the preview.
-- Your copy of the sample data is your own and isn't kept: it's reset when the preview goes to sleep after a while without use, and whenever a new build is deployed.
+- Enter your email address and you get a link that opens the demo.
+- You get your own copy of the sample data, which other visitors don't see. It isn't kept: it's deleted when the demo restarts, and after a day at the latest. Don't enter real data.
+- The demo sleeps when nobody uses it, so it can take a moment to start.
 
 ## What FreePLM does
 
@@ -26,23 +28,56 @@ FreePLM keeps your parts, BOMs, documents, change orders, tasks and projects in 
 - **Workflows and approvals:** draw each module's workflow: the steps, who may move a record on, and who has to sign off. Change orders revise and release a set of items together.
 - **Files with check-out:** attach drawings and documents to records, check a file out to work on it, and check it back in with the new version.
 - **Tasks and projects:** assign work with due dates, reviewers and comments, @mention colleagues, and group tasks into projects.
+- **Reports and charts:** use the built-in reports or make your own, share them, and export them to Excel, CSV or PDF.
+- **Import:** bring in existing records from Excel or CSV, with their files and BOMs.
+- **Web API, webhooks and AI assistants (MCP):** connect other programs, with the permissions of the person they act for. Off until an administrator turns them on.
 - **Access control:** groups decide who can view, create, edit or delete in each module, down to single tabs and fields.
 - **Sign in your way:** FreePLM accounts, Windows sign-in, or single sign-on (OpenID Connect). Built-in HTTPS, with Let's Encrypt certificates.
-- **Your data stays yours:** everything is in one database on your server. FreePLM sends usage reports only if you turn them on.
+- **Your data stays yours:** everything is on your server, in the built-in SQLite database or your own PostgreSQL. FreePLM sends usage reports only if you turn them on.
 
 See [freeplm.app](https://freeplm.app) for screenshots.
 
 ## Download and install
 
-Coming with the first public release. Once it's out, this repository will have:
+It's the same FreePLM either way, except that signing in with a Windows account needs the Windows installer. The administrator guide is in the app, under **Settings → Help**.
 
-| | |
-|---|---|
-| **Windows** | A signed installer, `installation/FreePLM-Setup.exe` |
-| **Linux** | A one-command installer, `install.sh`, that sets FreePLM up in Docker |
-| **Docker** | `docker/docker-compose.yml` and `docker/.env.example` for a manual install (`docker/docker-compose.postgres.yml` adds PostgreSQL), and the image on GitHub Container Registry |
+### Windows
 
-Each release's notes are in `installation/CHANGELOG.md`, and a running FreePLM can check here for updates (**Settings → Updates**).
+For Windows Server and Windows 11.
+
+1. Download **[FreePLM-Setup.exe](https://freeplm.app/download/windows)**, the signed installer.
+2. Run it on the server. It installs FreePLM as a Windows Service, and asks for the port, the database and HTTPS.
+3. Open FreePLM in a browser and create the first administrator.
+
+### Linux
+
+One command, on Debian, Ubuntu and most other Linux servers, as a user who can use `sudo`. It installs Docker if needed and starts FreePLM:
+
+```sh
+curl -fsSL https://freeplm.app/install.sh | sudo sh
+```
+
+When it's done, it prints the address and the first administrator's user name and password. **The password is shown only once**, so note it down, and change it after signing in.
+
+To use PostgreSQL instead of SQLite, in a container of its own:
+
+```sh
+curl -fsSL https://freeplm.app/install.sh | sudo sh -s -- --with-postgres
+```
+
+### Docker
+
+For your own Docker setup or a NAS, on a 64-bit Intel/AMD or ARM processor:
+
+```sh
+docker run -d --name freeplm --restart always -p 8080:8080 -v freeplm-data:/data ghcr.io/cadtoolbox/freeplm:latest
+```
+
+Then open `http://<server>:8080` and create the first administrator. Everything FreePLM keeps is in the `freeplm-data` volume. For Docker Compose, use the files in [`docker`](docker).
+
+### Updates and pre-releases
+
+FreePLM can check here for new versions (**Settings → Updates**). Each version's notes are on the [Releases](../../releases) page. Versions ending in `-beta` are pre-releases, for trying out what's coming: don't use them for data you can't afford to lose.
 
 ## Report a problem or request a feature
 

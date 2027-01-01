@@ -23,7 +23,7 @@ set -eu
 
 CONTAINER="freeplm"
 # The installer's version, filled in when it's published to FreePLM.app.
-INSTALLER_VERSION="00.000.114"
+INSTALLER_VERSION="00.000.115"
 REPORT_URL="${FREEPLM_REPORT_URL:-https://telemetry.freeplm.app/v1/report}"
 REPORT=""
 STEP="options"
