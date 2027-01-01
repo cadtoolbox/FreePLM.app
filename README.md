@@ -70,10 +70,20 @@ curl -fsSL https://freeplm.app/install.sh | sudo sh -s -- --with-postgres
 For your own Docker setup or a NAS, on a 64-bit Intel/AMD or ARM processor:
 
 ```sh
-docker run -d --name freeplm --restart always -p 8080:8080 -v freeplm-data:/data ghcr.io/cadtoolbox/freeplm:latest
+docker run -d --name freeplm --restart always -p 80:8080 -v freeplm-data:/data ghcr.io/cadtoolbox/freeplm:latest
 ```
 
-Then open `http://<server>:8080` and create the first administrator. Everything FreePLM keeps is in the `freeplm-data` volume. For Docker Compose, use the files in [`docker`](docker).
+Then open `http://<server>` and create the first administrator. If port 80 is in use, choose another one: with `-p 8080:8080`, the address is `http://<server>:8080`.
+
+With HTTPS (SSL) on port 443:
+
+```sh
+docker run -d --name freeplm --restart always -p 80:8080 -p 443:8443 -e FreePLM__Https__PublicPort=443 -v freeplm-data:/data ghcr.io/cadtoolbox/freeplm:latest
+```
+
+Then turn on HTTPS and add your certificate in FreePLM, under **Settings → Server**.
+
+Everything FreePLM keeps is in the `freeplm-data` volume. For Docker Compose, use the files in [`docker`](docker).
 
 ### Updates and pre-releases
 
