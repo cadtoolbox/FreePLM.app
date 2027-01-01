@@ -1,0 +1,60 @@
+# FreePLM with Docker (Epic 14.1). install.sh writes its own copy of this file: keep the two in step.
+# Quick start:
+#   1. Copy .env.example to .env and fill it in (or leave the admin lines out and open /Setup).
+#   2. docker compose up -d
+#   3. Open http://<this server>:8080
+#   HTTPS: see .env.example and Settings → Server.
+# Updating: docker compose pull && docker compose up -d
+# All data (database, files, keys, logs) is in the freeplm-data volume. Back it up.
+services:
+  freeplm:
+    # No "build:" here: with one, Compose builds instead of pulling on a server without the source.
+    # To build from the source: docker build -t ghcr.io/cadtoolbox/freeplm:latest .
+    image: ghcr.io/cadtoolbox/freeplm:${FREEPLM_TAG:-latest}
+    container_name: freeplm
+    restart: always
+    stop_grace_period: 45s
+    ports:
+      - "${FREEPLM_HTTP_PORT:-8080}:8080"
+    volumes:
+      - freeplm-data:/data
+    environment:
+      TZ: ${TZ:-UTC}
+      # The first administrator, used only while the site has no users (then ignored).
+      FreePLM__Setup__AdminUserName: ${FREEPLM_ADMIN_USERNAME:-}
+      FreePLM__Setup__AdminEmail: ${FREEPLM_ADMIN_EMAIL:-}
+      FreePLM__Setup__AdminPassword: ${FREEPLM_ADMIN_PASSWORD:-}
+      # Settings → Updates → Update now: true when install.sh set up its update watcher on the host.
+      FreePLM__Updates__DockerUpdater: ${FREEPLM_UPDATER:-false}
+      # Where FreePLM looks for updates; empty means FreePLM.app.
+      FreePLM__Updates__FeedUrl: ${FREEPLM_UPDATE_FEED:-}
+      # Anonymous usage and error reports: true or false; empty lets an administrator
+      # decide in Settings > Diagnostics.
+      FreePLM__Telemetry__Enabled: ${FREEPLM_TELEMETRY:-}
+      FreePLM__Telemetry__Endpoint: ${FREEPLM_REPORT_URL:-}
+      # Built-in HTTPS (Settings → Server). FreePLM listens on 8443 inside the container; the port
+      # on this server is in docker-compose.override.yml (see .env.example).
+      FreePLM__Https__PublicPort: ${FREEPLM_HTTPS_PORT:-}
+      # A certificate on the volume, such as /data/certs/fullchain.pem and privkey.pem (or upload one).
+      FreePLM__Https__CertificatePath: ${FREEPLM_HTTPS_CERT:-}
+      FreePLM__Https__KeyPath: ${FREEPLM_HTTPS_KEY:-}
+      # Behind a reverse proxy that handles HTTPS: true, and the proxy's addresses or ranges.
+      FreePLM__Proxy__Enabled: ${FREEPLM_PROXY:-}
+      FreePLM__Proxy__KnownProxies: ${FREEPLM_PROXY_TRUST:-}
+      # Or keep the password in a Docker secret instead of .env:
+      # FreePLM__Setup__AdminPasswordFile: /run/secrets/freeplm_admin_password
+    # secrets:
+    #   - freeplm_admin_password
+    healthcheck:
+      test: ["CMD", "dotnet", "FreePLM.Web.dll", "--healthcheck"]
+      interval: 30s
+      timeout: 10s
+      start_period: 90s
+      retries: 3
+
+volumes:
+  freeplm-data:
+
+# secrets:
+#   freeplm_admin_password:
+#     file: ./admin_password.txt

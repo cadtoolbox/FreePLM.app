@@ -40,7 +40,7 @@ Coming with the first public release. Once it's out, this repository will have:
 |---|---|
 | **Windows** | A signed installer, `installation/FreePLM-Setup.exe` |
 | **Linux** | A one-command installer, `install.sh`, that sets FreePLM up in Docker |
-| **Docker** | `docker/docker-compose.yml` and `docker/.env.example` for a manual install, and the image on GitHub Container Registry |
+| **Docker** | `docker/docker-compose.yml` and `docker/.env.example` for a manual install (`docker/docker-compose.postgres.yml` adds PostgreSQL), and the image on GitHub Container Registry |
 
 Each release's notes are in `installation/CHANGELOG.md`, and a running FreePLM can check here for updates (**Settings → Updates**).
 

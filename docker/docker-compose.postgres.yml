@@ -1,0 +1,50 @@
+# FreePLM with Docker on PostgreSQL instead of the built-in SQLite (Epic 16): used together with
+# docker-compose.yml, it adds a PostgreSQL server that only FreePLM can reach.
+#   1. Put this file next to docker-compose.yml and .env.
+#   2. In .env, set COMPOSE_FILE and FREEPLM_DB_PASSWORD (see .env.example).
+#   3. docker compose up -d
+# For a new site. A site that runs on SQLite moves its data first: admin help, "Database".
+# The database is in the freeplm-db volume, the files and keys in freeplm-data. Back up both
+# (admin help, "Data and backups").
+services:
+  freeplm:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FreePLM__Database__Provider: PostgreSql
+      # No Kerberos encryption: the server has none, and looking for it puts an error in the log.
+      ConnectionStrings__DefaultConnection: Host=postgres;Database=freeplm;Username=freeplm;GSS Encryption Mode=Disable
+      FreePLM__Database__PasswordFile: /run/secrets/freeplm_db_password
+    secrets:
+      - freeplm_db_password
+
+  postgres:
+    # Stay on 17: a newer main version can't open the files of an older one (see the admin help).
+    image: postgres:17
+    container_name: freeplm-postgres
+    restart: always
+    stop_grace_period: 60s
+    volumes:
+      - freeplm-db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: freeplm
+      POSTGRES_USER: freeplm
+      # Used once, when the volume is empty. Changing it later doesn't change the database's password.
+      POSTGRES_PASSWORD_FILE: /run/secrets/freeplm_db_password
+    secrets:
+      - freeplm_db_password
+    healthcheck:
+      # Over the network, not the socket: while it's being set up, it only answers on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "freeplm", "-d", "freeplm"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
+volumes:
+  freeplm-db:
+
+secrets:
+  freeplm_db_password:
+    environment: FREEPLM_DB_PASSWORD
